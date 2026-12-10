@@ -10,12 +10,13 @@
 
 ## Submission Links & Live Demo Access
 
-> **[ACTION REQUIRED BEFORE SUBMISSION — Missing External URLs]**  
-> No remote Git repository URL or hosted live-demo URL currently exists in the local workspace (`C:\Users\Natha\.gemini\antigravity\scratch\OptiPC`). Once you push your repository (e.g., to GitHub) and upload/host your live demo (e.g., video walkthrough or release demo URL), replace the two placeholders below and generate the scannable QR code image for your live demo URL:
->
-> - **Source Code Repository URL:** `[INSERT GITHUB / REPOSITORY URL HERE]`
-> - **Live Demo URL:** `[INSERT LIVE DEMO / VIDEO WALKTHROUGH URL HERE]`
-> - **Live Demo QR Code:** `[EMBED SCANNABLE QR CODE IMAGE LINKING TO LIVE DEMO URL HERE]`
+- **Source Code Repository URL:** https://github.com/Nathanael48/OptiPC
+- **Live Interactive Demo URL:** https://nathanael48.github.io/OptiPC/
+
+### Live Demo QR Code
+Scan this QR code with any smartphone camera to launch the interactive OptiPC Live Demo (`https://nathanael48.github.io/OptiPC/`):
+
+![OptiPC Live Demo QR Code](qr_live_demo.png)
 
 ---
 
@@ -114,7 +115,7 @@ To design, implement, and experimentally evaluate a Windows 11 desktop applicati
 
 ## 7. Database Design
 
-OptiPC uses a normalized relational schema (Third Normal Form) defined in [`database/postgresql_schema.sql`](file:///C:/Users/Natha/.gemini/antigravity/scratch/OptiPC/database/postgresql_schema.sql) and modeled in [`Entities.cs`](file:///C:/Users/Natha/.gemini/antigravity/scratch/OptiPC/src/OptiPC.Core/Models/Entities.cs). In alignment with the **NIST Privacy Framework** (Boeckl & Lefkovitz, 2020), OptiPC applies strict data minimization: it uses pseudonymous UUIDs (`installation_id`), records explicit `consent_version`, and collects zero personal files, credentials, or browsing data.
+OptiPC uses a normalized relational schema (Third Normal Form) defined in [`database/postgresql_schema.sql`](../database/postgresql_schema.sql) and modeled in [`Entities.cs`](../src/OptiPC.Core/Models/Entities.cs). In alignment with the **NIST Privacy Framework** (Boeckl & Lefkovitz, 2020), OptiPC applies strict data minimization: it uses pseudonymous UUIDs (`installation_id`), records explicit `consent_version`, and collects zero personal files, credentials, or browsing data.
 
 ### Core Relational Entities (Table 2)
 
@@ -195,7 +196,7 @@ The project followed a structured 16-week Capstone implementation schedule:
 ## 11. Experimental Evaluation
 
 ### Experimental Design & Conditions
-To evaluate whether data-driven hardware matching outperforms fixed generic advice, [`EvaluationService`](file:///C:/Users/Natha/.gemini/antigravity/scratch/OptiPC/src/OptiPC.Core/Services/EvaluationService.cs) ran controlled trials on a target Windows 11 laptop profile (`Intel Core i5-11400H`, `NVIDIA GeForce RTX 3050 Ti Laptop GPU`, `16 GB RAM`, `NVMe SSD`) across **three conditions** with **3 repeated runs per condition** under standardized AC power, idle CPU, and normal thermal conditions:
+To evaluate whether data-driven hardware matching outperforms fixed generic advice, [`EvaluationService`](../src/OptiPC.Core/Services/EvaluationService.cs) ran controlled trials on a target Windows 11 laptop profile (`Intel Core i5-11400H`, `NVIDIA GeForce RTX 3050 Ti Laptop GPU`, `16 GB RAM`, `NVMe SSD`) across **three conditions** with **3 repeated runs per condition** under standardized AC power, idle CPU, and normal thermal conditions:
 
 - **Condition A (Original Baseline):** Default Windows 11 configuration (`Balanced` power plan, HAGS disabled, Game DVR enabled).
 - **Condition B (Fixed Generic Profile):** Common one-size-fits-all tweaks (`High Performance` plan, Game Mode ON, Visual Effects `Best Performance`, HAGS left OFF).

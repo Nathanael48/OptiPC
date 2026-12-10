@@ -4,6 +4,11 @@
 **Author:** Nathanael De Leon  
 **Major:** Computer Science  
 **Institution:** Southwest Minnesota State University (SMSU)  
+**Source Code Repository:** https://github.com/Nathanael48/OptiPC  
+**Live Interactive Demo:** https://nathanael48.github.io/OptiPC/  
+**Final Report:** [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) | [Printable HTML Report](https://nathanael48.github.io/OptiPC/report.html)
+
+![OptiPC Live Demo QR Code](docs/qr_live_demo.png)  
 
 ---
 
