@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OptiPC.Core/OptiPC.Core.csproj" />
+    <Project Path="src/OptiPC.Desktop/OptiPC.Desktop.csproj" />
+    <Project Path="src/OptiPC.Server/OptiPC.Server.csproj" />
+    <Project Path="src/OptiPC.Tests/OptiPC.Tests.csproj" />
+  </Folder>
+</Solution>

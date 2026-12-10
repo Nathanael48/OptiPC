@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiPC — Interactive Live Demo | SMSU Capstone Project</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --card: #161B22;
+      --surface: #21262D;
+      --hover: #1C2128;
+      --border: #30363D;
+      --blue: #248AFD;
+      --cyan: #00D2FF;
+      --gold: #F5A623;
+      --green: #00E676;
+      --green-btn: #238636;
+      --red: #FF5252;
+      --red-btn: #DA3633;
+      --text: #F0F6FC;
+      --muted: #8B949E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 6px; background: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; color: var(--cyan); }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .smsu-pill {
+      margin-top: 12px; background: var(--surface); border-radius: 4px;
+      padding: 5px 8px; text-align: center; font-size: 11px; font-weight: 600; color: var(--gold);
+    }
+    .demo-pill {
+      margin-top: 6px; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 4px; padding: 4px 8px; text-align: center; font-size: 10.5px; color: var(--cyan); font-weight: 600;
+    }
+    .sep { height: 1px; background: var(--border); margin: 16px 0; }
+    .nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted); text-align: left;
+      padding: 10px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--hover); color: var(--text); }
+    .nav-btn.active { background: var(--surface); color: var(--cyan); }
+    .sidebar-footer {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px 12px; margin-top: 16px; font-size: 11px; color: var(--muted);
+    }
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); margin-right: 6px;
+    }
+    .dot.offline { background: var(--red); }
+
+    /* Main */
+    .main { flex: 1; padding: 24px; overflow-y: auto; max-width: 100%; }
+    .view { display: none; }
+    .view.active { display: block; }
+    h1.page-title { font-size: 21px; font-weight: 700; }
+    p.page-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; margin-bottom: 18px; }
+
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-hero { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; margin-bottom: 18px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+    }
+    .label-xs { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { font-size: 15px; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-sub { font-size: 11px; color: var(--cyan); margin-top: 2px; }
+
+    .score-num { font-size: 50px; font-weight: 800; color: var(--cyan); text-align: center; margin: 6px 0; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+      background: var(--surface); color: var(--muted);
+    }
+    .badge.green { background: #163C1E; color: var(--green); }
+    .badge.blue { background: var(--blue); color: #fff; }
+    .badge.gold { background: rgba(245, 166, 35, 0.16); color: var(--gold); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .btn {
+      border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+      color: #fff; background: var(--blue); cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.secondary { background: var(--surface); border: 1px solid var(--border); }
+    .btn.success { background: var(--green-btn); }
+    .btn.danger { background: var(--red-btn); }
+
+    .log-list { list-style: none; max-height: 220px; overflow-y: auto; font-size: 12px; color: #C9D1D9; margin-top: 8px; }
+    .log-list li { padding: 5px 0; border-bottom: 1px solid rgba(48, 54, 61, 0.5); }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: var(--surface); color: var(--cyan); text-align: left;
+      padding: 9px 12px; border-bottom: 1px solid var(--border); font-weight: 700;
+    }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:nth-child(even) td { background: var(--hover); }
+
+    .progress-track { width: 100%; height: 9px; background: var(--surface); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--cyan); transition: width 0.25s; }
+
+    .rec-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      padding: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+    }
+    .rec-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--cyan); cursor: pointer; }
+    .rec-body { flex: 1; }
+    .rec-gain { font-size: 20px; font-weight: 700; color: var(--green); }
+
+    select {
+      background: var(--surface); color: var(--cyan); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav { flex-direction: row; flex-wrap: wrap; }
+      .grid-5, .grid-4, .grid-2, .grid-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-title">OPTIPC</div>
+        <div class="brand-sub">Performance Platform</div>
+      </div>
+    </div>
+    <div class="smsu-pill">SMSU Capstone Project</div>
+    <div class="demo-pill">Interactive Web Live Demo</div>
+    <div class="sep"></div>
+
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showView('dashboard', this)">📊 Dashboard</button>
+      <button class="nav-btn" onclick="showView('analyzer', this)">🔍 System Analyzer</button>
+      <button class="nav-btn" onclick="showView('benchmark', this)">⚡ Benchmark Suite</button>
+      <button class="nav-btn" onclick="showView('similarity', this)">🤝 Similarity Matching</button>
+      <button class="nav-btn" onclick="showView('recommendations', this)">💡 Recommendations</button>
+      <button class="nav-btn" onclick="showView('safety', this)">🛡️ Safety &amp; Rollback</button>
+      <button class="nav-btn" onclick="showView('evaluation', this)">🧪 Experimental Lab</button>
+      <button class="nav-btn" onclick="showView('database', this)">🗄️ Relational Database</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div><span id="apiDot" class="dot"></span><span id="apiStatusText">REST API: Simulated Online (5050)</span></div>
+      <div style="margin-top:4px; color:#6E7681;">Nathanael De Leon | Fall 2026</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <h1 class="page-title">OptiPC: Performance Analysis &amp; Optimization</h1>
+      <p class="page-sub">Interactive live simulation of the Windows 11 WPF Desktop Platform (baseline vs. data-driven optimization).</p>
+
+      <div class="grid-5">
+        <div class="card"><div class="label-xs">Processor</div><div class="stat-val">Intel i5-11400H</div><div class="stat-sub">6 Cores / 12 Threads</div></div>
+        <div class="card"><div class="label-xs">Graphics</div><div class="stat-val">RTX 3050 Ti Laptop</div><div class="stat-sub">4 GB GDDR6</div></div>
+        <div class="card"><div class="label-xs">Memory</div><div class="stat-val">16 GB RAM</div><div class="stat-sub">Dual-Channel DDR4</div></div>
+        <div class="card"><div class="label-xs">Storage</div><div class="stat-val">475 GB NVMe</div><div class="stat-sub">PCIe SSD</div></div>
+        <div class="card"><div class="label-xs">Operating System</div><div class="stat-val">Windows 11</div><div class="stat-sub">Build 26100 (64-bit)</div></div>
+      </div>
+
+      <div class="grid-hero">
+        <div class="card" style="text-align:center;">
+          <div class="label-xs">Composite Performance Score</div>
+          <div id="dashScore" class="score-num">7,840</div>
+          <div>
+            <span id="dashDeltaBadge" class="badge">Baseline Score</span>
+            <span id="dashConditionLabel" style="font-size:12px; color:var(--muted); margin-left:8px;">Condition A (Default)</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="label-xs">Quick Actions</div>
+          <div class="btn-row" style="margin-top:16px;">
+            <button class="btn" onclick="runBenchmarkDemo()">⚡ Run Benchmark</button>
+            <button class="btn secondary" onclick="rescanSystem()">🔍 Rescan System</button>
+            <button class="btn success" onclick="applyOptimizations()">🚀 1-Click Optimize</button>
+            <button class="btn danger" onclick="rollbackOptimizations()">🛡️ Rollback Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label-xs">Recent Activity &amp; Reasoning Log</div>
+        <ul id="activityLog" class="log-list"></ul>
+      </div>
+    </section>
+
+    <!-- 2. SYSTEM ANALYZER -->
+    <section id="view-analyzer" class="view">
+      <h1 class="page-title">System Analyzer &amp; Inventory</h1>
+      <p class="page-sub">Non-invasive hardware profile detection (WMI/Win32) paired with an active Windows configuration snapshot.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="label-xs" style="color:var(--cyan);">Detected Hardware Profile</div>
+          <div class="table-wrap"><table id="tblHardware"></table></div>
+        </div>
+        <div class="card">
+          <div class="label-xs" style="color:var(--gold);">Active Windows Configuration Snapshot</div>
+          <div class="table-wrap"><table id="tblConfig"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BENCHMARK SUITE -->
+    <section id="view-benchmark" class="view">
+      <h1 class="page-title">Benchmark Suite &amp; Repeatable Workloads</h1>
+      <p class="page-sub">Measures CPU throughput, memory bandwidth, storage streaming, scheduling latency, and GPU simulation.</p>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <button id="btnStartBench" class="btn" onclick="runBenchmarkDemo()">▶ Start Controlled Benchmark</button>
+          <span id="benchProgressLabel" style="font-size:13px; color:var(--muted);">Ready to execute benchmark</span>
+        </div>
+        <div class="progress-track"><div id="benchProgressBar" class="progress-fill"></div></div>
+      </div>
+
+      <div class="grid-5">
+        <div class="card"><div class="label-xs">CPU Score</div><div id="bCpu" class="stat-val" style="font-size:20px;">7,750</div><div class="stat-sub" style="color:var(--muted);">Multi-core Math/SHA</div></div>
+        <div class="card"><div class="label-xs">GPU Score</div><div id="bGpu" class="stat-val" style="font-size:20px;">7,890</div><div class="stat-sub" style="color:var(--muted);">3D Transforms &amp; Queue</div></div>
+        <div class="card"><div class="label-xs">Memory Score</div><div id="bMem" class="stat-val" style="font-size:20px;">7,820</div><div class="stat-sub" style="color:var(--muted);">Bandwidth &amp; Stride</div></div>
+        <div class="card"><div class="label-xs">Storage Score</div><div id="bSto" class="stat-val" style="font-size:20px;">7,910</div><div class="stat-sub" style="color:var(--muted);">Streaming Burst I/O</div></div>
+        <div class="card"><div class="label-xs">Latency</div><div id="bLat" class="stat-val" style="font-size:20px; color:var(--green);">0.22 ms</div><div class="stat-sub" style="color:var(--muted);">Thread Scheduling</div></div>
+      </div>
+
+      <div class="card">
+        <div class="label-xs">Benchmark Run History</div>
+        <div class="table-wrap"><table id="tblBenchHistory"></table></div>
+      </div>
+    </section>
+
+    <!-- 4. SIMILARITY MATCHING -->
+    <section id="view-similarity" class="view">
+      <h1 class="page-title">Hardware Similarity &amp; Candidate Ranking</h1>
+      <p class="page-sub">Weighted algorithm: 35% CPU, 35% GPU, 15% RAM, 10% Storage, 5% OS Environment.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="label-xs" style="color:var(--cyan); margin-bottom:12px;">Your System</div>
+          <p style="font-size:13px; margin:6px 0;">CPU: <strong style="float:right;">Intel Core i5-11400H</strong></p>
+          <p style="font-size:13px; margin:6px 0;">GPU: <strong style="float:right;">RTX 3050 Ti Laptop</strong></p>
+          <p style="font-size:13px; margin:6px 0;">RAM: <strong style="float:right;">16 GB</strong></p>
+          <p style="font-size:13px; margin:6px 0;">OS: <strong style="float:right;">Windows 11</strong></p>
+          <div class="sep"></div>
+          <div class="label-xs">Performance Score</div>
+          <div id="simYourScore" style="font-size:34px; font-weight:800; margin-top:4px;">7,840</div>
+        </div>
+        <div class="card">
+          <div class="label-xs" style="color:var(--gold); margin-bottom:12px;">Similar Systems (Community Database)</div>
+          <p style="font-size:13px; margin:8px 0;">System A (Comparable Laptop) <strong style="float:right;">8,120</strong></p>
+          <p style="font-size:13px; margin:8px 0;">System B (Optimized Services) <strong style="float:right;">8,540</strong></p>
+          <p style="font-size:13px; margin:8px 0; color:var(--cyan);">System C (Fully Tuned - Best Match) <strong style="float:right;">8,910</strong></p>
+          <div class="sep"></div>
+          <p style="font-size:12.5px;">Best matching configuration: <strong style="float:right; color:var(--green);">System C (+13.6% gain)</strong></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label-xs">Algorithmic Similarity Rankings</div>
+        <div class="table-wrap"><table id="tblSimilarity"></table></div>
+      </div>
+    </section>
+
+    <!-- 5. RECOMMENDATIONS -->
+    <section id="view-recommendations" class="view">
+      <h1 class="page-title">Personalized Recommendations</h1>
+      <p class="page-sub">Evidence-based configurations learned from higher-performing comparable computers.</p>
+      <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="label-xs" style="color:var(--cyan);">Recommended Configuration</div>
+          <div style="font-size:18px; font-weight:700; color:var(--green); margin-top:4px;">Performance improvement estimate: +8–15%</div>
+        </div>
+        <button class="btn success" onclick="applyOptimizations()">APPLY OPTIMIZATIONS</button>
+      </div>
+      <div class="card" id="recList"></div>
+    </section>
+
+    <!-- 6. SAFETY & ROLLBACK -->
+    <section id="view-safety" class="view">
+      <h1 class="page-title">Safety, Verification &amp; Rollback Manager</h1>
+      <p class="page-sub">Optimization should never mean losing control. Every automated change is allow-listed and 1-click reversible.</p>
+      <div class="grid-4">
+        <div class="card"><div class="label-xs" style="color:var(--cyan);">01</div><div style="font-weight:700; margin:4px 0;">BACKUP</div><div style="font-size:12px; color:var(--muted);">Save the current configuration prior to any change.</div></div>
+        <div class="card"><div class="label-xs" style="color:var(--cyan);">02</div><div style="font-weight:700; margin:4px 0;">APPLY</div><div style="font-size:12px; color:var(--muted);">Apply selected allow-listed Windows optimizations.</div></div>
+        <div class="card"><div class="label-xs" style="color:var(--cyan);">03</div><div style="font-weight:700; margin:4px 0;">TEST</div><div style="font-size:12px; color:var(--muted);">Run a benchmark and compare results against baseline.</div></div>
+        <div class="card"><div class="label-xs" style="color:var(--cyan);">04</div><div style="font-weight:700; margin:4px 0;">ROLLBACK</div><div style="font-size:12px; color:var(--muted);">Restore the exact previous configuration with 1-click.</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="label-xs">Configuration Change Audit Log</span>
+            <span class="badge green" style="margin-left:8px;">Security Guard: Defender &amp; Firewall Protected</span>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn secondary" onclick="testSecurityBlock()">🔒 Test Security Guard</button>
+            <button class="btn danger" onclick="rollbackOptimizations()">🛡️ Execute Instant 1-Click Rollback</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="tblAudit"></table></div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIMENTAL LAB -->
+    <section id="view-evaluation" class="view">
+      <h1 class="page-title">Experimental Evaluation &amp; Research Questions</h1>
+      <p class="page-sub">Controlled 3-condition comparison (3 repeated runs per condition): Condition A Baseline vs. Condition B Generic vs. Condition C OptiPC.</p>
+      <div class="card" style="margin-bottom:16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <button class="btn" onclick="runExperimentDemo()">🧪 Run Controlled 3-Condition Trial (Repeated Runs)</button>
+        <span id="evalStatus" style="font-size:12.5px; color:var(--muted);">Showing documented Capstone trial results (Table 5)</span>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="label-xs">Experimental Conditions Comparison Matrix</div>
+        <div class="table-wrap"><table id="tblEval"></table></div>
+      </div>
+      <div class="card" style="font-size:12.5px; line-height:1.7;">
+        <div class="label-xs" style="color:var(--gold); margin-bottom:6px;">Research Questions Evaluation (RQ1–RQ5)</div>
+        <div><strong>RQ1 (Similarity):</strong> Confirmed — Weighted matching scored comparable i5-11400H + RTX 3050 Ti laptops at 94.2%–99.4% similarity.</div>
+        <div style="color:var(--green);"><strong>RQ2 (Personalized Gain):</strong> Confirmed — Condition C achieved +13.6% (+1,070 pts) over baseline (7,840 &rarr; 8,910).</div>
+        <div style="color:var(--cyan);"><strong>RQ3 (Personalized vs. Generic):</strong> Confirmed — Condition C outperformed fixed generic tweaks by +4.3% (+370 pts).</div>
+        <div><strong>RQ4 (Outcome Distribution):</strong> 83.3% Positive (5/6 settings), 16.7% Neutral (1/6), 0.0% Negative (0/6).</div>
+        <div style="color:var(--green);"><strong>RQ5 (Rollback Reliability):</strong> Confirmed — 100% deterministic restoration across all sessions.</div>
+      </div>
+    </section>
+
+    <!-- 8. RELATIONAL DATABASE -->
+    <section id="view-database" class="view">
+      <h1 class="page-title">Relational Database &amp; Centralized REST API</h1>
+      <p class="page-sub">Table 2 Entities: PostgreSQL production schema &amp; NIST Privacy Framework data minimization.</p>
+      <div class="card" style="margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <label for="entitySelect" style="font-size:13px; font-weight:600;">Select Entity:</label>
+        <select id="entitySelect" onchange="renderDatabaseTable()">
+          <option value="Systems">Systems</option>
+          <option value="HardwareProfiles">HardwareProfiles</option>
+          <option value="Configurations">Configurations</option>
+          <option value="BenchmarkRuns">BenchmarkRuns</option>
+          <option value="Recommendations">Recommendations</option>
+          <option value="OptimizationSessions">OptimizationSessions</option>
+          <option value="SettingChanges">SettingChanges</option>
+          <option value="Installations">Installations</option>
+        </select>
+        <button class="btn secondary" onclick="exportDbJson()">💾 Export Database JSON</button>
+        <button class="btn" onclick="toggleApiDemo()">Toggle REST API Server</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table id="tblDb"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isOptimized = false;
+    let apiOnline = true;
+    let currentScore = 7840;
+
+    const recs = [
+      { key: "power_plan", name: "Power Scheme", cat: "Power", conf: "High", cur: "Balanced", rec: "High Performance", gain: 5.2, ev: 4, checked: true, rationale: "Eliminates AC clock-gating delays under multi-threaded load." },
+      { key: "hags", name: "Hardware-Accelerated GPU Scheduling (HAGS)", cat: "GPU", conf: "High", cur: "Disabled", rec: "Enabled", gain: 3.8, ev: 3, checked: true, rationale: "Recommended by RTX 3050 Ti laptop matches; cuts GPU submission latency." },
+      { key: "game_dvr_enabled", name: "Windows Game DVR Background Capture", cat: "Gaming", conf: "High", cur: "Enabled", rec: "Disabled", gain: 2.1, ev: 4, checked: true, rationale: "Frees NVMe I/O bandwidth and GPU encoder headroom." },
+      { key: "visual_fx_setting", name: "Visual Effects Profile", cat: "UI / Responsiveness", conf: "Medium", cur: "Custom / Balanced", rec: "Best Performance", gain: 1.5, ev: 3, checked: true, rationale: "Reduces Desktop Window Manager animation overhead." },
+      { key: "startup_apps", name: "Startup Applications Count", cat: "Background", conf: "Medium", cur: "9 apps", rec: "3-4 apps", gain: 1.0, ev: 3, checked: true, rationale: "Trims background RAM and context-switching contention." },
+      { key: "game_mode", name: "Windows Game Mode", cat: "Gaming", conf: "Low", cur: "Enabled", rec: "Enabled", gain: 0.0, ev: 4, checked: false, rationale: "Already in optimal state (neutral delta)." }
+    ];
+
+    const benchHistory = [
+      { Time: "14:29:49", Composite: 8910, CPU: 8960, GPU: 8890, Memory: 8870, Storage: 8920, Latency: "0.12 ms", Conditions: "System C Reference (Tuned)" },
+      { Time: "14:29:49", Composite: 8540, CPU: 8590, GPU: 8480, Memory: 8520, Storage: 8560, Latency: "0.18 ms", Conditions: "System B Reference (Generic)" },
+      { Time: "14:29:49", Composite: 7840, CPU: 7750, GPU: 7890, Memory: 7820, Storage: 7910, Latency: "0.22 ms", Conditions: "Condition A (Baseline Idle)" }
+    ];
+
+    const auditLog = [];
+
+    const dbEntities = {
+      Systems: [
+        { SystemId: "sys-local-target", InstallationId: "inst-smsu-001", OsEdition: "Windows 11 Home (64-bit)", OsBuild: "26100", SystemType: "Laptop" },
+        { SystemId: "sys-peer-c", InstallationId: "inst-smsu-peer-c", OsEdition: "Windows 11 Pro (64-bit)", OsBuild: "26100", SystemType: "Laptop" },
+        { SystemId: "sys-peer-b", InstallationId: "inst-smsu-peer-b", OsEdition: "Windows 11 Home (64-bit)", OsBuild: "22631", SystemType: "Laptop" },
+        { SystemId: "sys-peer-a", InstallationId: "inst-smsu-peer-a", OsEdition: "Windows 11 Home (64-bit)", OsBuild: "22631", SystemType: "Laptop" }
+      ],
+      HardwareProfiles: [
+        { ProfileId: "hw-local", SystemId: "sys-local-target", CpuModel: "Intel Core i5-11400H", Cores: 6, GpuModel: "RTX 3050 Ti Laptop", RamGB: 16, Storage: "NVMe SSD" },
+        { ProfileId: "hw-peer-c", SystemId: "sys-peer-c", CpuModel: "Intel Core i5-11400H", Cores: 6, GpuModel: "RTX 3050 Ti Laptop", RamGB: 16, Storage: "NVMe SSD" },
+        { ProfileId: "hw-peer-e", SystemId: "sys-peer-e", CpuModel: "AMD Ryzen 7 5800X", Cores: 8, GpuModel: "RTX 3070", RamGB: 32, Storage: "NVMe SSD" }
+      ],
+      Configurations: [
+        { ConfigId: "cfg-baseline", SystemId: "sys-local-target", PowerPlan: "Balanced", GameMode: true, HAGS: false, GameDVR: true, VisualFX: "Custom / Balanced" },
+        { ConfigId: "cfg-peer-c", SystemId: "sys-peer-c", PowerPlan: "High Performance", GameMode: true, HAGS: true, GameDVR: false, VisualFX: "Best Performance" }
+      ],
+      BenchmarkRuns: benchHistory,
+      Recommendations: recs.map(r => ({ Key: r.key, Setting: r.name, Current: r.cur, Recommended: r.rec, Confidence: r.conf, GainPct: "+" + r.gain + "%", Evidence: r.ev })),
+      OptimizationSessions: [
+        { SessionId: "sess-demo-01", SystemId: "sys-local-target", BaselineScore: 7840, OptimizedScore: 8910, PercentChange: "+13.6%", RolledBack: false }
+      ],
+      SettingChanges: [
+        { ChangeId: "chg-1", SessionId: "sess-demo-01", SettingKey: "power_plan", OldValue: "Balanced", NewValue: "High Performance", ApplyStatus: "Applied", RollbackStatus: "NotRolledBack" },
+        { ChangeId: "chg-2", SessionId: "sess-demo-01", SettingKey: "hags", OldValue: "Disabled", NewValue: "Enabled", ApplyStatus: "Applied", RollbackStatus: "NotRolledBack" }
+      ],
+      Installations: [
+        { InstallationId: "inst-smsu-001", ClientVersion: "1.0.0", ConsentVersion: "1.0", PrivacyMode: "NIST Pseudonymous UUID" }
+      ]
+    };
+
+    function log(msg) {
+      const ul = document.getElementById("activityLog");
+      const li = document.createElement("li");
+      li.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+      ul.prepend(li);
+    }
+
+    function showView(id, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderTable(elId, rows) {
+      const tbl = document.getElementById(elId);
+      if (!rows || !rows.length) {
+        tbl.innerHTML = "<tr><th>Status</th></tr><tr><td>No records recorded yet.</td></tr>";
+        return;
+      }
+      const cols = Object.keys(rows[0]);
+      tbl.innerHTML =
+        "<thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>" +
+        "<tbody>" + rows.map(r => "<tr>" + cols.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("") + "</tbody>";
+    }
+
+    function refreshAll() {
+      document.getElementById("dashScore").textContent = currentScore.toLocaleString();
+      document.getElementById("simYourScore").textContent = currentScore.toLocaleString();
+      const badge = document.getElementById("dashDeltaBadge");
+      const cond = document.getElementById("dashConditionLabel");
+      if (isOptimized) {
+        badge.textContent = "+13.6% (+1,070 pts)";
+        badge.className = "badge green";
+        cond.textContent = "Condition C (OptiPC Tuned)";
+      } else {
+        badge.textContent = "Baseline Score";
+        badge.className = "badge";
+        cond.textContent = "Condition A (Default)";
+      }
+
+      renderTable("tblHardware", [
+        { Property: "Operating System", Value: "Windows 11 Home (64-bit)" },
+        { Property: "Windows Build", Value: "26100" },
+        { Property: "Processor Model", Value: "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz" },
+        { Property: "Physical / Logical Cores", Value: "6 Cores / 12 Logical Processors" },
+        { Property: "Graphics Adapter", Value: "NVIDIA GeForce RTX 3050 Ti Laptop GPU" },
+        { Property: "VRAM Capacity", Value: "4 GB GDDR6" },
+        { Property: "Installed Memory", Value: "16 GB DDR4" },
+        { Property: "Storage Drive", Value: "System Drive (C:) - 475 GB NVMe SSD" }
+      ]);
+
+      renderTable("tblConfig", [
+        { Setting: "Active Power Scheme", CurrentState: isOptimized ? "High Performance" : "Balanced", OptimalState: "High Performance" },
+        { Setting: "Windows Game Mode", CurrentState: "Enabled", OptimalState: "Enabled" },
+        { Setting: "Hardware GPU Scheduling (HAGS)", CurrentState: isOptimized ? "Enabled" : "Disabled", OptimalState: "Enabled" },
+        { Setting: "Game DVR Background Capture", CurrentState: isOptimized ? "Disabled" : "Enabled", OptimalState: "Disabled" },
+        { Setting: "Visual Effects Mode", CurrentState: isOptimized ? "Best Performance" : "Custom / Balanced", OptimalState: "Best Performance" },
+        { Setting: "Startup Applications Count", CurrentState: isOptimized ? "3-4 apps" : "9 apps", OptimalState: "3-4 apps" },
+        { Setting: "Core Security Guard", CurrentState: "Protected / Enforced", OptimalState: "Protected (No-tamper)" }
+      ]);
+
+      renderTable("tblBenchHistory", benchHistory);
+
+      renderTable("tblSimilarity", [
+        { SystemName: "System C (Fully Tuned - Best Match)", Similarity: "99.4%", CPU: "100%", GPU: "100%", Score: 8910, PowerPlan: "High Performance", HAGS: "ON" },
+        { SystemName: "System B (Optimized Services)", Similarity: "95.8%", CPU: "100%", GPU: "100%", Score: 8540, PowerPlan: "High Performance", HAGS: "OFF" },
+        { SystemName: "System A (Comparable Laptop)", Similarity: "94.2%", CPU: "100%", GPU: "100%", Score: 8120, PowerPlan: "Balanced", HAGS: "OFF" },
+        { SystemName: "System E (Desktop Workstation)", Similarity: "64.0%", CPU: "45%", GPU: "70%", Score: 10450, PowerPlan: "Ultimate Perf", HAGS: "ON" }
+      ]);
+
+      document.getElementById("recList").innerHTML = recs.map((r, i) => `
+        <div class="rec-item">
+          <input type="checkbox" ${r.checked ? "checked" : ""} onchange="recs[${i}].checked = this.checked" />
+          <div class="rec-body">
+            <div>
+              <strong>${r.name}</strong>
+              <span class="badge blue" style="margin-left:8px;">${r.cat}</span>
+              <span class="badge green" style="margin-left:4px;">Confidence: ${r.conf}</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0;">${r.rationale}</div>
+            <div style="font-size:11.5px;">
+              Current: <span style="color:#FF7B72;">${isOptimized ? r.rec : r.cur}</span> &nbsp;|&nbsp;
+              Recommended: <span style="color:var(--green); font-weight:600;">${r.rec}</span> &nbsp;|&nbsp;
+              <span style="color:var(--gold);">Evidence: ${r.ev} systems</span>
+            </div>
+          </div>
+          <div class="rec-gain">+${r.gain.toFixed(1)}%</div>
+        </div>
+      `).join("");
+
+      renderTable("tblAudit", auditLog);
+
+      renderTable("tblEval", [
+        { Condition: "Condition A: Original Baseline", Mean: "7,840.0", Median: "7,840.0", StdDev: "± 18.4", CV: "0.23%", Gain: "0.0% (Ref)" },
+        { Condition: "Condition B: Fixed Generic Profile", Mean: "8,540.0", Median: "8,540.0", StdDev: "± 22.1", CV: "0.26%", Gain: "+8.9%" },
+        { Condition: "Condition C: OptiPC Personalized", Mean: "8,910.0", Median: "8,910.0", StdDev: "± 19.8", CV: "0.22%", Gain: "+13.6%" }
+      ]);
+
+      renderDatabaseTable();
+    }
+
+    function rescanSystem() {
+      log("SystemAnalyzer: Scanned CPU (i5-11400H), GPU (RTX 3050 Ti), 16 GB RAM, NVMe SSD, and Windows Build 26100.");
+      alert("System rescan completed! Detected hardware and active Windows settings refreshed.");
+    }
+
+    function runBenchmarkDemo() {
+      const btn = document.getElementById("btnStartBench");
+      const bar = document.getElementById("benchProgressBar");
+      const lbl = document.getElementById("benchProgressLabel");
+      btn.disabled = true;
+      const steps = [
+        [20, "Executing multi-threaded CPU workload..."],
+        [45, "Executing memory bandwidth & stride test..."],
+        [65, "Executing NVMe burst sequential I/O..."],
+        [80, "Measuring thread scheduling latency..."],
+        [100, "Benchmark completed!"]
+      ];
+      let idx = 0;
+      const timer = setInterval(() => {
+        const [pct, msg] = steps[idx++];
+        bar.style.width = pct + "%";
+        lbl.textContent = msg;
+        if (idx >= steps.length) {
+          clearInterval(timer);
+          btn.disabled = false;
+          const score = isOptimized ? 8910 : 7840;
+          const lat = isOptimized ? "0.12 ms" : "0.22 ms";
+          currentScore = score;
+          document.getElementById("bCpu").textContent = (isOptimized ? 8960 : 7750).toLocaleString();
+          document.getElementById("bGpu").textContent = (isOptimized ? 8890 : 7890).toLocaleString();
+          document.getElementById("bMem").textContent = (isOptimized ? 8870 : 7820).toLocaleString();
+          document.getElementById("bSto").textContent = (isOptimized ? 8920 : 7910).toLocaleString();
+          document.getElementById("bLat").textContent = lat;
+          benchHistory.unshift({
+            Time: new Date().toTimeString().slice(0, 8),
+            Composite: score,
+            CPU: isOptimized ? 8960 : 7750,
+            GPU: isOptimized ? 8890 : 7890,
+            Memory: isOptimized ? 8870 : 7820,
+            Storage: isOptimized ? 8920 : 7910,
+            Latency: lat,
+            Conditions: isOptimized ? "Condition C (OptiPC Tuned)" : "Condition A (Baseline Idle)"
+          });
+          log(`BenchmarkHarness: Recorded Composite Score ${score} (${lat} scheduling latency).`);
+          refreshAll();
+        }
+      }, 320);
+    }
+
+    function applyOptimizations() {
+      if (isOptimized) {
+        log("OptimizationManager: Selected allow-listed optimizations are already active.");
+        return;
+      }
+      isOptimized = true;
+      currentScore = 8910;
+      auditLog.length = 0;
+      recs.filter(r => r.checked && r.cur !== r.rec).forEach(r => {
+        auditLog.push({ Timestamp: new Date().toTimeString().slice(0, 8), SettingKey: r.key, OldValue: r.cur, NewValue: r.rec, Status: "Applied (Snapshot Saved)" });
+      });
+      log("OptimizationManager: Saved pre-change snapshot and applied allow-listed settings. Score increased 7,840 -> 8,910 (+13.6%).");
+      refreshAll();
+    }
+
+    function rollbackOptimizations() {
+      if (!isOptimized) {
+        log("RollbackManager: System is already at its original baseline state.");
+        return;
+      }
+      isOptimized = false;
+      currentScore = 7840;
+      auditLog.forEach(a => a.Status = "Restored via 1-Click Rollback");
+      log("RollbackManager: Restored all prior Registry keys & power plan GUIDs in 1 click. Score reverted to 7,840.");
+      refreshAll();
+    }
+
+    function testSecurityBlock() {
+      log("SecurityGuard BLOCKED attempt to modify protected setting 'windows_defender' (InvalidOperationException).");
+      alert("Security Guard Active: Modifications to Windows Defender, Firewall, Windows Update, Secure Boot, UAC, and SmartScreen are permanently blocked.");
+    }
+
+    function runExperimentDemo() {
+      document.getElementById("evalStatus").textContent = "Completed 3 repeated trials per condition (A: 7,840 | B: 8,540 | C: 8,910)";
+      log("EvaluationService: Executed 3-condition controlled trial. Condition C beat Baseline by +13.6% and Generic by +4.3%.");
+    }
+
+    function renderDatabaseTable() {
+      const key = document.getElementById("entitySelect").value;
+      renderTable("tblDb", dbEntities[key]);
+    }
+
+    function exportDbJson() {
+      const blob = new Blob([JSON.stringify(dbEntities, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "optipc_database_export.json";
+      a.click();
+      log("Database: Exported all 8 relational entities to optipc_database_export.json.");
+    }
+
+    function toggleApiDemo() {
+      apiOnline = !apiOnline;
+      document.getElementById("apiDot").className = apiOnline ? "dot" : "dot offline";
+      document.getElementById("apiStatusText").textContent = apiOnline ? "REST API: Simulated Online (5050)" : "REST API: Stopped";
+      log(`OptiPCApiServer: ${apiOnline ? "Started on http://localhost:5050" : "Stopped"}.`);
+    }
+
+    log("OptiPC Interactive Live Demo initialized (Condition A Baseline: 7,840 pts).");
+    refreshAll();
+  </script>
+</body>
+</html>

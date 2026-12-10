@@ -1,0 +1,23 @@
+# .NET / Visual Studio Build Outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+publish/
+
+# Local Sandbox SDK / NuGet Caches
+.dotnet/
+.nuget/
+
+# IDE & OS Files
+.Rhistory
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Local generated runtime DB exports
+optipc_database.json

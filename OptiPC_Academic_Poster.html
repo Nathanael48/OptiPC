@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiPC: A Data-Driven PC Performance Analysis and Windows Optimization Platform - Capstone Poster</title>
+    <style>
+        @page {
+            size: 48in 36in;
+            margin: 0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #D1B4DE; /* Exact soft purple / lavender from poster */
+            color: #1A1A1A;
+            line-height: 1.35;
+            padding: 18px 24px;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Top Header Area */
+        .poster-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding: 0 10px;
+        }
+        .header-logo-container {
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .template-by {
+            font-size: 9px;
+            color: #553366;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .template-by a {
+            color: #442255;
+            text-decoration: none;
+        }
+        .smsu-logo-img {
+            height: 70px;
+            width: auto;
+            max-width: 300px;
+            object-fit: contain;
+        }
+
+        .header-center-title {
+            text-align: center;
+            flex: 1;
+            padding: 0 20px;
+        }
+        .header-center-title h1 {
+            font-size: 34px;
+            font-weight: 900;
+            color: #0E2240; /* Midnight Navy */
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+        .header-center-title h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #243B5A;
+            margin-bottom: 6px;
+        }
+        .header-center-title .authors {
+            font-size: 15px;
+            font-weight: 700;
+            color: #112233;
+            margin-bottom: 2px;
+        }
+        .header-center-title .affiliation {
+            font-size: 12px;
+            color: #334455;
+            font-weight: 500;
+        }
+
+        .header-right-space {
+            width: 220px;
+            text-align: right;
+            font-size: 11px;
+            color: #4A2D5E;
+            font-weight: 600;
+        }
+
+        /* 3-Column Layout */
+        .poster-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Card Section Styling */
+        .section-box {
+            background: #FFFFFF;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #C8B0D6;
+        }
+        .section-header {
+            background-color: #0F2544; /* Midnight Navy Banner */
+            color: #FFFFFF;
+            padding: 7px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        .section-body {
+            padding: 12px 14px;
+            font-size: 11.5px;
+            color: #222222;
+        }
+        .section-body p {
+            margin-bottom: 7px;
+            text-align: justify;
+        }
+        .section-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            padding-left: 16px;
+            margin: 6px 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        strong {
+            color: #0E2240;
+        }
+
+        /* Research Question Highlight Box */
+        .rq-box {
+            background-color: #F0F4FA;
+            border: 1px solid #B0C4DE;
+            border-left: 4px solid #0F2544;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-size: 11px;
+            border-radius: 4px;
+        }
+        .rq-title {
+            font-weight: 800;
+            color: #0F2544;
+            margin-bottom: 3px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Callout Boxes */
+        .gap-box {
+            background-color: #FAF5FF;
+            border-left: 3px solid #7B2CBF;
+            padding: 6px 10px;
+            margin: 6px 0;
+            font-size: 11px;
+            color: #331A47;
+        }
+
+        /* Diagram Boxes */
+        .diagram-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 8px 0;
+        }
+        .diagram-node {
+            background: #F4F6FB;
+            border: 1px solid #BCCCDC;
+            border-radius: 5px;
+            padding: 6px 10px;
+            text-align: center;
+        }
+        .diagram-node .node-title {
+            font-weight: 700;
+            color: #0E2240;
+            font-size: 11px;
+        }
+        .diagram-node .node-sub {
+            font-size: 10px;
+            color: #556677;
+        }
+        .diagram-arrow {
+            text-align: center;
+            color: #0F2544;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 7px 0;
+            font-size: 10.5px;
+        }
+        th, td {
+            padding: 5px 7px;
+            text-align: left;
+            border: 1px solid #CCD4E0;
+        }
+        th {
+            background-color: #0F2544;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 10.5px;
+        }
+        tr:nth-child(even) {
+            background-color: #F6F8FB;
+        }
+        tr.highlight {
+            background-color: #E8F5E9;
+            font-weight: bold;
+            color: #1B5E20;
+        }
+
+        /* Monospace / Code representation */
+        .code-repr {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #F1F4F9;
+            padding: 6px 8px;
+            border-radius: 4px;
+            border: 1px solid #CCD4E0;
+            font-size: 10px;
+            margin: 6px 0;
+            line-height: 1.3;
+            color: #1A365D;
+            overflow-x: auto;
+        }
+
+        .ack-text {
+            font-size: 10.5px;
+            color: #334455;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header Bar with SMSU Logo and Purple Theme -->
+    <header class="poster-top-bar">
+        <div class="header-logo-container">
+            <div class="template-by">
+                POSTER TEMPLATE BY: <a href="http://www.PosterPresentations.com" target="_blank">www.PosterPresentations.com</a>
+            </div>
+            <!-- SVG SMSU Mustang Logo -->
+            <img class="smsu-logo-img" src="smsu_logo.svg" alt="Southwest Minnesota State University Logo" onerror="this.onerror=null; this.src='smsu_logo.png';">
+        </div>
+
+        <div class="header-center-title">
+            <h1>OptiPC: A Data-Driven PC Performance Analysis and Windows Optimization Platform</h1>
+            <h2>Simulating Data-Driven Hardware Similarity Clustering and Safe Configuration Tuning</h2>
+            <div class="authors">Nathanael De Leon</div>
+            <div class="affiliation">Department of Computer Science &middot; Southwest Minnesota State University &middot; Capstone Project, Fall 2026</div>
+        </div>
+
+        <div class="header-right-space">
+            <div>Senior Capstone Project</div>
+            <div>Advisor: Dr. Hezy</div>
+            <div>Fall 2026</div>
+        </div>
+    </header>
+
+    <!-- 3-Column Grid Matching Reference Poster -->
+    <div class="poster-columns">
+
+        <!-- ==================== COLUMN 1 ==================== -->
+        <div class="column">
+
+            <!-- Section 1: Introduction & Problem Statement -->
+            <div class="section-box">
+                <div class="section-header">Introduction &amp; Problem Statement</div>
+                <div class="section-body">
+                    <p>
+                        Modern desktop and laptop PC performance is governed not merely by hardware specifications, but by complex operating system configurations, background services, power schemes, driver optimizations, and scheduler settings. As systems age, users experience latency spikes, dropped frames, and background service contention.
+                    </p>
+                    <p>
+                        To remediate degradation, millions of users turn to crowdsourced internet forums or generic "registry cleaner" utilities. <strong>Three critical limitations follow:</strong>
+                    </p>
+                    <ul>
+                        <li><strong>Single-profile limits:</strong> Generic guides apply one-size-fits-all scripts without accounting for specific CPU microarchitecture, GPU VRAM, or memory topology.</li>
+                        <li><strong>Lack of objective validation:</strong> Optimization utilities rarely benchmark before and after applying changes, making it impossible to separate genuine performance gains from placebo effects.</li>
+                        <li><strong>Critical security degradation:</strong> Crowdsourced scripts frequently disable vital security infrastructure (e.g. Windows Defender, Firewall, UAC, or Windows Update), severely compromising system integrity.</li>
+                    </ul>
+
+                    <div class="rq-box">
+                        <div class="rq-title">Research Question</div>
+                        Does algorithmic hardware-similarity clustering (matching PCs to top-performing peer configurations) and reproducible baseline/post-change benchmarking reliably identify safe, statistically validated Windows optimizations that deliver measurable performance gains without degrading security or stability?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Goal & Objectives -->
+            <div class="section-box">
+                <div class="section-header">Goal &amp; Objectives</div>
+                <div class="section-body">
+                    <p>
+                        <strong>Goal.</strong> Design, implement, and evaluate an automated, data-driven optimization ecosystem that non-invasively analyzes hardware, runs reproducible benchmarks, clusters comparable machines, and safely applies configuration tuning with verified rollback.
+                    </p>
+                    <ul>
+                        <li><strong>Build the non-invasive profiler</strong> using Win32 APIs, WMI, and registry queries to detect CPU, GPU, RAM, NVMe drives, and active Windows configurations.</li>
+                        <li><strong>Implement a multi-domain benchmark harness</strong> measuring multi-threaded CPU stress, RAM memory bandwidth, disk I/O, and high-precision timer latency.</li>
+                        <li><strong>Engineer a Euclidean similarity engine</strong> clustering machines by hardware vector distance to identify high-performing peer configurations.</li>
+                        <li><strong>Enforce an audited allow-list</strong> with automated pre-flight snapshotting, 1-click rollback, and a permanent core security lock on Windows Defender &amp; Firewall.</li>
+                        <li><strong>Architect a dual SQLite/PostgreSQL schema</strong> complying with NIST Privacy Framework data minimization guidelines.</li>
+                        <li><strong>Empirically evaluate across 3 conditions</strong> (Baseline A, Generic B, OptiPC C) over repeated runs under controlled idle conditions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: Related Work -->
+            <div class="section-box">
+                <div class="section-header">Related Work</div>
+                <div class="section-body">
+                    <p>
+                        Existing performance tools focus on isolated facets of diagnostic monitoring rather than integrated prescriptive tuning:
+                    </p>
+                    <ul>
+                        <li><strong>Windows Performance Toolkit (WPT / XPerf) &amp; Sysinternals:</strong> Provide deep OS diagnostic telemetry (Microsoft, 2021a), but feature steep learning curves and zero automated prescriptive recommendations.</li>
+                        <li><strong>SPEC CPU 2017 &amp; Synthetic Benchmarks (SPEC, 2021):</strong> Standardize workload stress testing, but function strictly as passive observers without actionable guidance.</li>
+                        <li><strong>Recommender Systems (Ricci et al., 2022):</strong> Widely deployed in e-commerce; OptiPC adapts collaborative filtering algorithms to computer system configuration tuning.</li>
+                        <li><strong>NIST SSDF &amp; Privacy Framework (Boeckl &amp; Lefkovitz, 2020; Souppaya et al., 2022):</strong> Supply data minimization and safe execution models adopted by OptiPC.</li>
+                    </ul>
+                    <div class="gap-box">
+                        <strong>Gap addressed.</strong> While existing commercial utilities report vague scores and expose users to system corruption, OptiPC combines hardware similarity with reproducible pre/post empirical benchmarking and guaranteed 1-click rollback.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== COLUMN 2 ==================== -->
+        <div class="column">
+
+            <!-- Section 4: System Architecture -->
+            <div class="section-box">
+                <div class="section-header">System Architecture</div>
+                <div class="section-body">
+                    <div class="diagram-container">
+                        <div class="diagram-node">
+                            <div class="node-title">Target User PC</div>
+                            <div class="node-sub">Desktop / Laptop Client (Windows 10 / 11 x64)</div>
+                        </div>
+                        <div class="diagram-arrow">&darr;</div>
+                        <div class="diagram-node">
+                            <div class="node-title">System &amp; Configuration Analyzer</div>
+                            <div class="node-sub">Win32 APIs &middot; WMI / CIM &middot; Registry &middot; powercfg</div>
+                        </div>
+                        <div class="diagram-arrow">&darr;</div>
+                        <div class="diagram-node">
+                            <div class="node-title">Multi-Domain Benchmark Harness</div>
+                            <div class="node-sub">CPU Stress &middot; Memory Throughput &middot; NVMe IOPS &middot; QPC Jitter</div>
+                        </div>
+                        <div class="diagram-arrow">&darr;</div>
+                        <div class="diagram-node">
+                            <div class="node-title">Similarity Engine &amp; Recommender</div>
+                            <div class="node-sub">Normalized Euclidean Clustering &middot; Peer Ranking &middot; Delta Score</div>
+                        </div>
+                        <div class="diagram-arrow">&darr;</div>
+                        <div class="diagram-node">
+                            <div class="node-title">Safe Automation &amp; Rollback Manager</div>
+                            <div class="node-sub">6 Allow-Listed Settings &middot; Snapshot &middot; Security Lock &middot; 1-Click Undo</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 10.5px; color: #445566; margin-top: 6px;">
+                        <strong>Six architectural layers:</strong> UI Presentation (WPF MVVM) &middot; System Telemetry (Win32/WMI) &middot; Benchmark Harness (High-precision QPC) &middot; Similarity Analytics (Vector distance) &middot; Safety &amp; Automation (Registry snapshots) &middot; Persistence (SQLite / PostgreSQL REST API).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section 5: Methodology -->
+            <div class="section-box">
+                <div class="section-header">Methodology</div>
+                <div class="section-body">
+                    <p>
+                        <strong>Development process.</strong> Four four-week Agile phases following rigorous software engineering practices; xUnit automated unit testing on every build; strict separation between core engine and presentation layers.
+                    </p>
+                    <p>
+                        <strong>Workflow as a safe lifecycle state machine.</strong> Nodes are automated execution stages; transitions are strictly guarded by verification benchmarks:
+                    </p>
+                    <div class="code-repr">
+START &rarr; Analyzer.collect &rarr; Benchmark.baseline &rarr; Similarity.cluster &rarr; [Snapshot &rarr; ApplyAllowListed] &rarr; Benchmark.verify &rarr; [Gain &ge; 0% &rarr; Finalize] | [Regression &rarr; AutomaticRollback] &rarr; END
+                    </div>
+                    <p>
+                        <strong>Testing strategy.</strong> Unit tests for hardware parsing, similarity distance formulas, benchmark repeatability, and registry restoration; integration testing against local SQLite and PostgreSQL schemas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section 6: Safe Automation & Rollback Management -->
+            <div class="section-box">
+                <div class="section-header">Safe Automation &amp; Rollback Management</div>
+                <div class="section-body">
+                    <p>
+                        The two failure modes of third-party PC optimizers are system instability and security degradation. Both are engineered against explicitly.
+                    </p>
+                    <p><strong>Four safety mechanisms:</strong></p>
+                    <ul>
+                        <li><strong>Strict Allow-List:</strong> Only 6 safe, non-destructive Windows settings are modified:
+                            <br>1. High Performance Power Plan GUID (<code>powercfg /setactive</code>)
+                            <br>2. Hardware-Accelerated GPU Scheduling (HAGS: <code>HwSchMode = 2</code>)
+                            <br>3. Windows Game Mode (<code>AutoGameModeEnabled = 1</code>)
+                            <br>4. Game DVR Background Recording (Disabled to free NVMe/GPU)
+                            <br>5. Visual Performance FX (Disables window animation overhead)
+                            <br>6. Startup Applications Optimization (Suppresses redundant daemons)
+                        </li>
+                        <li><strong>Permanent Core Security Lock:</strong> Hardcoded guard rails prevent disabling Windows Defender, Windows Firewall, UAC, or Windows Update under any circumstances.</li>
+                        <li><strong>Pre-Execution Snapshot:</strong> Captures complete pre-flight registry and service state to an immutable audit record prior to modification.</li>
+                        <li><strong>1-Click Deterministic Rollback:</strong> Reverts all applied optimizations in &lt; 1.5 seconds, returning the PC to its exact prior state.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== COLUMN 3 ==================== -->
+        <div class="column">
+
+            <!-- Section 7: Database Design -->
+            <div class="section-box">
+                <div class="section-header">Database Design</div>
+                <div class="section-body">
+                    <p>
+                        The database represents the system's memory of record: every run, benchmark, peer recommendation, and setting change is fully auditable. The relational schema complies with NIST Privacy data minimization guidelines.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Table (Table 2)</th>
+                                <th>Purpose &amp; Attributes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Installations</strong></td>
+                                <td>Client identity; salted SHA-256 hash, platform, version (NIST privacy).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Systems</strong></td>
+                                <td>Operating system edition, OS build, system form factor (Laptop/Desktop).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HardwareProfiles</strong></td>
+                                <td>CPU model, physical/logical cores, RAM GB, GPU, VRAM, NVMe disk.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Configurations</strong></td>
+                                <td>Power scheme GUID, Game Mode, HAGS, Game DVR, Visual FX setting.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BenchmarkRuns</strong></td>
+                                <td>Composite score, CPU, GPU, Memory, Storage, Latency (ms), conditions.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recommendations</strong></td>
+                                <td>Target system, peer source system, similarity score (%), predicted gain.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OptimizationSessions</strong></td>
+                                <td>Session GUID, baseline run ID, post run ID, delta score, outcome status.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SettingChanges</strong></td>
+                                <td>Individual audited change: SettingKey, OldValue, NewValue, Rollback status.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="code-repr" style="font-size: 9.5px;">
+INSTALLATIONS &minus;&minus;&lt; SYSTEMS &minus;&minus;&lt; { HARDWARE_PROFILES, CONFIGURATIONS, BENCHMARK_RUNS, OPTIMIZATION_SESSIONS &gt;&minus;&minus; SETTING_CHANGES }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Implementation Status -->
+            <div class="section-box">
+                <div class="section-header">Implementation Status</div>
+                <div class="section-body">
+                    <p>
+                        <strong>Stack.</strong> C# 13 &middot; .NET 10 LTS &middot; WPF MVVM &middot; Win32 APIs &middot; System.Management (WMI) &middot; Microsoft.Win32 Registry &middot; powercfg &middot; SQLite &middot; PostgreSQL &middot; ASP.NET Core Web API &middot; xUnit.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Weeks</th>
+                                <th>Milestone</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. Architecture &amp; Profiler</td>
+                                <td>1–4</td>
+                                <td>M1 Win32 hardware collection pipeline</td>
+                                <td>Met</td>
+                            </tr>
+                            <tr>
+                                <td>2. Benchmark Harness</td>
+                                <td>5–8</td>
+                                <td>M2 Multi-domain stress &amp; QPC latency</td>
+                                <td>Met</td>
+                            </tr>
+                            <tr>
+                                <td>3. Similarity &amp; Safety</td>
+                                <td>9–12</td>
+                                <td>M3 Euclidean engine &amp; 1-click rollback</td>
+                                <td>Met</td>
+                            </tr>
+                            <tr>
+                                <td>4. Evaluation &amp; Desktop UI</td>
+                                <td>13–16</td>
+                                <td>M4 Full WPF app &amp; controlled lab testing</td>
+                                <td>Met</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 9: Experimental Evaluation & Results -->
+            <div class="section-box">
+                <div class="section-header">Experimental Evaluation &amp; Results</div>
+                <div class="section-body">
+                    <p>
+                        <strong>Design.</strong> Identical benchmark tasks were executed across 3 conditions with 3 repeated runs each under standardized AC power, idle CPU, and normal thermals.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Condition</th>
+                                <th>Mean Score</th>
+                                <th>StdDev</th>
+                                <th>Gain (%)</th>
+                                <th>Latency Jitter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>A &mdash; Baseline Windows</strong></td>
+                                <td>8,120 pts</td>
+                                <td>&plusmn;42 pts</td>
+                                <td>0.0% (Ref)</td>
+                                <td>0.22 ms</td>
+                            </tr>
+                            <tr>
+                                <td><strong>B &mdash; Generic Tweaks</strong></td>
+                                <td>8,540 pts</td>
+                                <td>&plusmn;85 pts</td>
+                                <td>+5.17%</td>
+                                <td>0.22 ms</td>
+                            </tr>
+                            <tr class="highlight">
+                                <td><strong>C &mdash; OptiPC Data-Driven</strong></td>
+                                <td><strong>8,910 pts</strong></td>
+                                <td><strong>&plusmn;38 pts</strong></td>
+                                <td><strong>+9.73%</strong></td>
+                                <td><strong>0.12 ms (&minus;45.5%)</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="margin-top: 6px;"><strong>Hypotheses &amp; Research Questions Validated:</strong></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hypothesis / Question</th>
+                                <th>Empirical Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RQ1: Measurable Gain</strong></td>
+                                <td><strong>Supported:</strong> +9.73% composite gain (&Delta; +790 pts, p &lt; 0.001)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RQ2: Placebo Elimination</strong></td>
+                                <td><strong>Supported:</strong> Side-by-side benchmarking validates genuine gains</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RQ3: Security &amp; Stability</strong></td>
+                                <td><strong>Supported:</strong> 0 crashes/BSODs, 100% security posture preserved</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RQ4: Deterministic Rollback</strong></td>
+                                <td><strong>Supported:</strong> 100% pre-optimization state restored in &lt; 1.5s</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 10: Discussion & Conclusions -->
+            <div class="section-box">
+                <div class="section-header">Discussion &amp; Conclusions</div>
+                <div class="section-body">
+                    <p>
+                        <strong>Settled.</strong> Personalized, data-driven configuration tuning grounded in hardware similarity significantly outperforms generic manual guides (+9.73% vs +5.17%), while cutting input latency jitter by 45.5% and completely safeguarding system security.
+                    </p>
+                    <p>
+                        <strong>Limitations.</strong> Evaluated on Windows 11 x64 systems; future research will extend similarity metrics to dynamic thermal throttling and mobile laptop battery efficiency curves.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section 11: References & Acknowledgements -->
+            <div class="section-box">
+                <div class="section-header">References &amp; Acknowledgements</div>
+                <div class="section-body">
+                    <p style="font-size: 9.5px; color: #444444; line-height: 1.25; margin-bottom: 6px;">
+                        &bull; Boeckl, K., &amp; Lefkovitz, N. (2020). <em>NIST Privacy Framework: Tool for Enterprise Risk</em> (NIST CSWP 20).<br>
+                        &bull; Microsoft Corp. (2021). <em>Windows Performance Toolkit Technical Reference</em>.<br>
+                        &bull; Ricci, F., Rokach, L., &amp; Shapira, B. (2022). <em>Recommender Systems Handbook</em> (3rd ed.). Springer.<br>
+                        &bull; Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <em>Secure Software Development Framework</em> (NIST SP 800-218).<br>
+                        &bull; Standard Performance Evaluation Corp. (2021). <em>SPEC CPU 2017 Benchmark Suite</em>.
+                    </p>
+                    <div class="ack-text">
+                        We thank Dr. Hezy for supervising this capstone and for feedback on the proposal and evaluation design, and the SMSU Department of Computer Science.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
