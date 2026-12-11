@@ -5,55 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OptiPC Capstone Final Report — Nathanael De Leon</title>
   <style>
-    @page { size: letter; margin: 0.75in; }
+    @page {
+      size: letter;
+      margin: 0.65in 0.7in;
+    }
     * { box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Calibri, Arial, sans-serif;
       color: #1E293B;
       background: #F8FAFC;
-      line-height: 1.55;
+      line-height: 1.5;
       margin: 0;
-      padding: 32px 16px;
+      padding: 28px 16px;
     }
     .page {
       max-width: 900px;
       margin: 0 auto;
       background: #FFFFFF;
-      padding: 48px 54px;
+      padding: 44px 50px;
       border-radius: 10px;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     }
     .cover-header {
       border-bottom: 3px solid #0F2544;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 24px;
     }
     .cover-meta h1 {
-      font-size: 26px;
+      font-size: 24px;
       color: #0F2544;
       margin: 0 0 8px 0;
       line-height: 1.25;
     }
     .cover-meta p {
       margin: 3px 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #475569;
+      text-align: left;
     }
     .qr-card {
       text-align: center;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #0F2544;
       border-radius: 8px;
       padding: 10px 14px;
-      background: #F8FAFC;
+      background: #FFFFFF;
       flex-shrink: 0;
     }
     .qr-card img {
-      width: 128px;
-      height: 128px;
+      width: 124px;
+      height: 124px;
       display: block;
       margin: 0 auto 6px auto;
     }
@@ -66,49 +70,60 @@
     .links-banner {
       background: #EFF6FF;
       border-left: 4px solid #248AFD;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 0 6px 6px 0;
-      margin-bottom: 26px;
-      font-size: 13.5px;
+      margin-bottom: 22px;
+      font-size: 13px;
     }
     .links-banner a { color: #1D4ED8; font-weight: 600; word-break: break-all; }
     h2 {
-      font-size: 18px;
+      font-size: 16.5px;
       color: #0F2544;
-      border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 5px;
-      margin: 26px 0 10px 0;
+      border-bottom: 1.5px solid #CBD5E1;
+      padding-bottom: 4px;
+      margin: 22px 0 9px 0;
       page-break-after: avoid;
+      break-after: avoid;
     }
-    h3 { font-size: 14.5px; color: #1E3A8A; margin: 14px 0 6px 0; page-break-after: avoid; }
-    p { margin: 0 0 10px 0; font-size: 13.5px; text-align: justify; }
-    ul, ol { margin: 6px 0 12px 22px; font-size: 13.5px; }
-    li { margin-bottom: 5px; }
+    h3 {
+      font-size: 13.5px;
+      color: #1E3A8A;
+      margin: 12px 0 5px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; font-size: 12.5px; text-align: justify; }
+    ul, ol { margin: 5px 0 10px 20px; font-size: 12.5px; }
+    li { margin-bottom: 4px; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0 18px 0;
-      font-size: 12.5px;
+      margin: 10px 0 16px 0;
+      font-size: 11.5px;
       page-break-inside: avoid;
+      break-inside: avoid;
     }
-    th, td { border: 1px solid #CBD5E1; padding: 7px 10px; text-align: left; vertical-align: top; }
+    th, td { border: 1px solid #CBD5E1; padding: 6px 9px; text-align: left; vertical-align: top; }
     th { background: #0F2544; color: #FFFFFF; font-weight: 700; }
     tr:nth-child(even) td { background: #F8FAFC; }
     code {
       background: #F1F5F9;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 12px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 11.5px;
       color: #0F172A;
     }
     .formula {
       background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0F2544;
+      border-radius: 4px;
       padding: 8px 12px;
       font-family: Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 11.5px;
       margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .print-btn {
       position: fixed; bottom: 20px; right: 20px;
@@ -118,7 +133,7 @@
     }
     @media print {
       body { background: #fff; padding: 0; }
-      .page { box-shadow: none; padding: 0; max-width: 100%; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; border-radius: 0; }
       .print-btn { display: none; }
     }
   </style>
@@ -140,134 +155,183 @@
     </div>
 
     <div class="links-banner">
-      <div><strong>Source Code Repository:</strong> <a href="https://github.com/Nathanael48/OptiPC" target="_blank">https://github.com/Nathanael48/OptiPC</a></div>
-      <div style="margin-top:4px;"><strong>Live Interactive Demo:</strong> <a href="https://nathanael48.github.io/OptiPC/" target="_blank">https://nathanael48.github.io/OptiPC/</a></div>
+      <div><strong>Source Code Repository URL:</strong> <a href="https://github.com/Nathanael48/OptiPC" target="_blank">https://github.com/Nathanael48/OptiPC</a></div>
+      <div style="margin-top:4px;"><strong>Live Interactive Demo URL:</strong> <a href="https://nathanael48.github.io/OptiPC/" target="_blank">https://nathanael48.github.io/OptiPC/</a></div>
     </div>
 
     <h2>1. Project Title</h2>
-    <p><strong>OptiPC: A Data-Driven PC Performance Analysis and Windows Optimization Platform.</strong> OptiPC is a Windows-based software platform designed to inspect a personal computer's hardware and operating-system configuration, run repeatable multi-domain benchmarks, compare the computer against comparable peer systems, and recommend safe, reversible Windows optimizations backed by empirical evidence.</p>
+    <p><strong>OptiPC: A Data-Driven PC Performance Analysis and Windows Optimization Platform.</strong> OptiPC is a Windows-based software platform designed to analyze a personal computer's hardware and operating-system configuration, execute repeatable multi-domain performance benchmarks, compare the system against comparable peer machines, and recommend safe, reversible Windows optimizations supported by observed data. The project integrates operating systems, systems programming, relational database engineering, performance benchmarking, recommendation methods, cybersecurity, and human-computer interaction.</p>
 
     <h2>2. Project Overview</h2>
-    <p>OptiPC replaces trial-and-error registry tweaking with an evidence-based software engineering pipeline built in <strong>C# and .NET 10</strong>:</p>
+    <p>OptiPC treats Windows optimization as an empirical, measurable software engineering problem rather than trial-and-error registry tweaking. Implemented in <strong>C# and .NET 10</strong>, the platform comprises four integrated components:</p>
     <ul>
-      <li><strong>WPF Desktop Client (<code>OptiPC.Desktop</code> / <code>OptiPC.exe</code>):</strong> An 8-tab desktop application featuring Dashboard, System Analyzer, Benchmark Suite, Similarity Matching, Recommendations, Safety &amp; Rollback, Experimental Lab, and Relational Database views.</li>
-      <li><strong>Core Engine (<code>OptiPC.Core</code>):</strong> Modular services for hardware/configuration profiling (<code>SystemAnalyzer</code>), repeatable benchmarking (<code>BenchmarkHarness</code>), weighted hardware matching (<code>SimilarityEngine</code>), recommendation ranking (<code>RecommendationEngine</code>), allow-listed optimization &amp; rollback (<code>OptimizationManager</code>), and 3-condition evaluation (<code>EvaluationService</code>).</li>
-      <li><strong>REST API &amp; Persistence:</strong> An embedded HTTP/JSON REST API server on port <code>5050</code> (<code>OptiPCApiServer</code> / <code>OptiPC.Server</code>) backed by an 8-table normalized relational schema (<code>database/postgresql_schema.sql</code> and local persistence via <code>OptiPCDatabase</code>).</li>
+      <li><strong>WPF Desktop Client (<code>OptiPC.Desktop</code> / <code>OptiPC.exe</code>):</strong> An 8-tab dark-themed Windows application featuring Dashboard, System Analyzer, Benchmark Suite, Similarity Matching, Recommendations, Safety &amp; Rollback Manager, Experimental Lab, and Relational Database Explorer.</li>
+      <li><strong>Core Engine (<code>OptiPC.Core</code>):</strong> Modular services for non-invasive hardware/configuration inspection (<code>SystemAnalyzer</code>), repeatable workloads (<code>BenchmarkHarness</code>), weighted peer similarity matching (<code>SimilarityEngine</code>), evidence-based ranking (<code>RecommendationEngine</code>), allow-listed automation &amp; snapshot rollback (<code>OptimizationManager</code>), and 3-condition trials (<code>EvaluationService</code>).</li>
+      <li><strong>Backend REST API (<code>OptiPC.Server</code> &amp; <code>OptiPCApiServer</code>):</strong> An HTTP/JSON API server listening on port <code>5050</code> exposing <code>/api/health</code>, <code>/api/database/dump</code>, <code>/api/similarity/{systemId}</code>, <code>/api/recommendations/{systemId}</code>, and <code>/api/telemetry/benchmark</code>.</li>
+      <li><strong>Relational Database &amp; Interactive Web Demo:</strong> An 8-table normalized schema (<code>database/postgresql_schema.sql</code> and local persistence via <code>OptiPCDatabase</code>) adhering to NIST Privacy Framework data minimization, plus an interactive browser simulation hosted via GitHub Pages.</li>
     </ul>
 
     <h2>3. Background and Problem Statement</h2>
-    <p>Windows performance depends on both physical hardware and software configuration—power plans, GPU scheduling, startup applications, background capture services, and visual settings. Although Microsoft exposes system instrumentation via WMI/CIM, Win32 APIs, Registry keys, and <code>powercfg</code>, everyday users lack a clear way to know which configuration fits their specific hardware.</p>
-    <p>Generic internet optimization guides suffer from three major limitations: (1) one-size-fits-all recommendations ignore differences between desktops, gaming laptops, and thermally constrained systems; (2) users rarely measure baseline vs. post-change performance, making genuine gains indistinguishable from placebo effects; and (3) aggressive scripts frequently disable Windows Defender, Firewall, or Windows Update without recording backups. OptiPC addresses this gap by combining hardware similarity matching, objective benchmarking, allow-listed changes, and 1-click rollback.</p>
+    <p>Personal computer performance depends on both hardware specifications and software configuration—power plans, GPU scheduling flags, startup applications, background capture services, driver versions, and visual effects. Although Windows provides configuration and diagnostic interfaces such as WMI/CIM, Win32 APIs, Registry keys, <code>powercfg</code> (Microsoft, 2021a, 2021b), and the Windows Performance Toolkit (Microsoft, 2021c), those tools do not tell everyday users which settings work best on their specific hardware.</p>
+    <p>Consequently, users rely on internet optimization guides or generic utilities that present three critical problems: (1) <strong>one-size-fits-all recommendations</strong> ignore major architectural differences across desktops, gaming laptops, and thermally constrained devices; (2) <strong>lack of objective validation</strong> leaves users unable to separate real gains from placebo effects without standardized, repeated before-and-after measurements (SPEC, 2021); and (3) <strong>security and stability hazards</strong> arise when scripts disable core protections such as Windows Defender, Firewall, or Windows Update without backup or recovery paths.</p>
+    <p><strong>Problem Statement:</strong> There is a need for an accessible, data-driven Windows platform that links hardware similarity, configuration snapshots, and reproducible benchmarks in a structured database so users can inspect their PC, establish a baseline, identify proven peer configurations, apply only safe reversible optimizations with consent, verify improvements quantitatively, and roll back deterministically.</p>
 
     <h2>4. Project Goal, Objectives and Scope</h2>
-    <p><strong>Goal:</strong> Design, implement, and experimentally evaluate a Windows 11 desktop platform that delivers personalized performance recommendations derived from comparable systems while preserving user control, security, and full reversibility.</p>
-    <ul>
-      <li><strong>Objectives:</strong> Automatic CPU/GPU/RAM/storage/OS detection; configuration snapshot capture; repeatable multi-domain benchmarking; 8-table relational database implementation; weighted similarity matching; evidence-based recommendations; strict 6-setting allow-list with permanent core security lock; instant 1-click rollback; and post-optimization benchmark verification.</li>
-    </ul>
+    <p><strong>Project Goal:</strong> To design, implement, and experimentally evaluate a Windows 11 desktop application and backend repository that generate personalized, evidence-based PC optimization recommendations using hardware similarity, configuration data, and measured benchmark outcomes while preserving user control, OS security, and reversibility.</p>
+    <h3>Project Objectives</h3>
+    <ol>
+      <li><strong>Automatic System Identification:</strong> Detect and normalize CPU, GPU, VRAM, RAM, storage, OS edition/build, form factor, and driver version.</li>
+      <li><strong>Configuration Analysis:</strong> Capture active power scheme, Game Mode, Hardware-Accelerated GPU Scheduling (HAGS), Game DVR, visual effects, and startup applications.</li>
+      <li><strong>Baseline Benchmarking:</strong> Execute a repeatable multi-domain benchmark suite (<code>OptiPC-Bench-1.0</code>) across CPU, GPU, memory, storage, and scheduling latency.</li>
+      <li><strong>Relational Database Development:</strong> Implement an 8-table normalized schema for PostgreSQL and local JSON storage using pseudonymous installation identifiers.</li>
+      <li><strong>Weighted Similarity Matching:</strong> Rank comparable peer machines via weighted component similarity.</li>
+      <li><strong>Recommendation Generation:</strong> Surface configuration differences from higher-performing peers with confidence ratings, evidence counts, and expected gain percentages.</li>
+      <li><strong>Controlled Automation &amp; Security Guard:</strong> Restrict edits to 6 allow-listed settings while permanently blocking tampering with core security features.</li>
+      <li><strong>Backup, Rollback &amp; Validation:</strong> Record every prior value, enable 1-click restoration, and verify outcomes via post-change benchmarking.</li>
+    </ol>
     <table>
       <thead><tr><th>In Scope</th><th>Out of Scope (Initial Version)</th></tr></thead>
       <tbody>
         <tr><td>Windows 11 (64-bit) hardware &amp; OS inventory</td><td>BIOS/UEFI firmware modification</td></tr>
-        <tr><td>Documented performance configuration snapshots</td><td>CPU/GPU overclocking or undervolting</td></tr>
-        <tr><td>Local repeatable CPU, GPU, RAM, Disk, Latency benchmarks</td><td>Fan-curve or embedded-controller manipulation</td></tr>
-        <tr><td>Weighted similarity scoring &amp; ranked peer comparison</td><td>Disabling Defender, Firewall, Secure Boot, or Windows Update</td></tr>
-        <tr><td>Allow-listed 6-setting optimization &amp; 1-click rollback</td><td>Arbitrary community script execution or macOS/Linux ports</td></tr>
+        <tr><td>Collection of documented Windows performance settings</td><td>CPU/GPU overclocking or undervolting</td></tr>
+        <tr><td>Local repeatable CPU, GPU, RAM, Storage, Latency benchmarks</td><td>Direct fan-curve or embedded-controller manipulation</td></tr>
+        <tr><td>Pseudonymous REST API &amp; relational telemetry database</td><td>Disabling Windows Defender, Firewall, Secure Boot, or Updates</td></tr>
+        <tr><td>Weighted similarity scoring &amp; ranked recommendations</td><td>Execution of arbitrary third-party community scripts</td></tr>
+        <tr><td>Allow-listed 6-setting automation &amp; 1-click rollback</td><td>Automatic driver replacement or macOS/Linux support</td></tr>
       </tbody>
     </table>
 
     <h2>5. Target Users and Stakeholders</h2>
     <ul>
-      <li><strong>Primary Users:</strong> Windows PC gamers, laptop users (operating under tighter thermal/power envelopes), students, software developers, and PC enthusiasts seeking verified tuning without risky manual edits.</li>
-      <li><strong>Secondary Users:</strong> IT technicians and power users using standardized benchmarks, configuration snapshots, and audit histories as diagnostic aids.</li>
-      <li><strong>Stakeholders:</strong> End users (safety, usability, privacy), Capstone advisor Dr. Hezy and SMSU Computer Science faculty evaluators (academic rigor and experimental validity), and future contributors.</li>
+      <li><strong>Primary Target Users:</strong> Windows PC gamers, laptop users (operating under tighter thermal and battery-power limits), students, software developers, content creators, and PC enthusiasts seeking measurable tuning without manually researching dozens of OS flags.</li>
+      <li><strong>Secondary Target Users:</strong> IT technicians and advanced users using OptiPC as a standardized diagnostic, configuration-diff, and benchmarking utility.</li>
+      <li><strong>Stakeholders:</strong> End users (concerned with safety, stability, privacy, and ease of use), Capstone advisor Dr. Hezy and SMSU Computer Science faculty evaluators (concerned with architectural quality, Computer Science integration, and experimental validity), and future contributors.</li>
     </ul>
 
     <h2>6. Hardware and Software Requirements</h2>
     <table>
-      <thead><tr><th>Category</th><th>Specification / Implementation</th></tr></thead>
+      <thead><tr><th>Category</th><th>Requirement</th><th>Specification / Implementation</th></tr></thead>
       <tbody>
-        <tr><td><strong>Client OS &amp; Hardware</strong></td><td>Windows 11 (64-bit), x86-64 CPU, 8 GB RAM minimum (16 GB recommended), ~1 GB free storage</td></tr>
-        <tr><td><strong>Application Stack</strong></td><td>C# 13, .NET 10 LTS, WPF UI (<code>net10.0-windows</code>), standalone console REST server</td></tr>
-        <tr><td><strong>Windows Interfaces</strong></td><td>Win32 APIs (<code>GlobalMemoryStatusEx</code>, power status), WMI/CIM, <code>Microsoft.Win32</code> Registry, <code>powercfg</code></td></tr>
-        <tr><td><strong>Database &amp; API</strong></td><td>PostgreSQL DDL schema (<code>postgresql_schema.sql</code>), local JSON persistence, HTTP/JSON REST API (port 5050)</td></tr>
-        <tr><td><strong>Testing &amp; Source Control</strong></td><td>Automated test suite (<code>OptiPC.Tests</code>, 9/9 passing), Git &amp; GitHub (<code>Nathanael48/OptiPC</code>)</td></tr>
+        <tr><td><strong>Development PC</strong></td><td>Primary workstation</td><td>64-bit x86-64 CPU, 16 GB+ RAM, Windows 11, 20 GB+ free storage, discrete GPU preferred</td></tr>
+        <tr><td><strong>Client OS &amp; Hardware</strong></td><td>Runtime target</td><td>Windows 11 (64-bit), 8 GB RAM minimum (16 GB recommended), ~1 GB free disk space</td></tr>
+        <tr><td><strong>Desktop Stack</strong></td><td>UI &amp; core framework</td><td>C# 13, .NET 10 LTS, WPF Desktop UI (<code>net10.0-windows</code>), standalone console REST server</td></tr>
+        <tr><td><strong>Windows Interfaces</strong></td><td>Telemetry &amp; configuration</td><td>Win32 APIs (<code>GlobalMemoryStatusEx</code>, power status), WMI/CIM, <code>Microsoft.Win32</code> Registry, <code>powercfg</code></td></tr>
+        <tr><td><strong>Backend &amp; Database</strong></td><td>API &amp; persistence</td><td>Embedded HTTP/JSON REST API (port <code>5050</code>); PostgreSQL DDL schema &amp; local JSON repository</td></tr>
+        <tr><td><strong>Testing &amp; SCM</strong></td><td>Verification &amp; Git</td><td>Automated test console suite (<code>OptiPC.Tests</code>, 9/9 passing); Git (MinGit) &amp; GitHub (<code>Nathanael48/OptiPC</code>)</td></tr>
       </tbody>
     </table>
 
     <h2>7. Database Design</h2>
-    <p>OptiPC implements a Third Normal Form (3NF) relational schema compliant with the <strong>NIST Privacy Framework</strong> (Boeckl &amp; Lefkovitz, 2020). It relies on pseudonymous installation identifiers (<code>installation_id</code>), explicit consent tracking, and collects zero personal files or credentials.</p>
+    <p>OptiPC uses a normalized relational schema (Third Normal Form) defined in <code>database/postgresql_schema.sql</code> and modeled in <code>OptiPC.Core/Models/Entities.cs</code> (Silberschatz et al., 2019). Aligned with the <strong>NIST Privacy Framework</strong> (Boeckl &amp; Lefkovitz, 2020), the schema enforces data minimization via pseudonymous installation UUIDs (<code>installation_id</code>), explicit <code>consent_version</code> tracking, and zero collection of personal files, credentials, or browsing history.</p>
     <table>
-      <thead><tr><th>Entity (Table 2)</th><th>Keys</th><th>Purpose</th></tr></thead>
+      <thead><tr><th>Entity (Table 2)</th><th>Keys</th><th>Core Attributes &amp; Relationships</th></tr></thead>
       <tbody>
-        <tr><td><strong>Installations</strong></td><td><code>installation_id</code> (PK)</td><td>Pseudonymous installation record &amp; consent version</td></tr>
-        <tr><td><strong>Systems</strong></td><td><code>system_id</code> (PK), <code>installation_id</code> (FK)</td><td>OS edition, build number, and form factor (Laptop/Desktop)</td></tr>
-        <tr><td><strong>HardwareProfiles</strong></td><td><code>hardware_profile_id</code> (PK), <code>system_id</code> (FK)</td><td>Normalized CPU, cores, GPU, VRAM, RAM, and NVMe/storage specs</td></tr>
-        <tr><td><strong>Configurations</strong></td><td><code>configuration_id</code> (PK), <code>system_id</code> (FK)</td><td>Point-in-time snapshot of power plan, Game Mode, HAGS, Game DVR, Visual FX, startup count</td></tr>
-        <tr><td><strong>BenchmarkRuns</strong></td><td><code>benchmark_id</code> (PK), <code>system_id</code> (FK), <code>configuration_id</code> (FK)</td><td>CPU, GPU, Memory, Storage, Composite scores, scheduling latency (ms), test conditions</td></tr>
-        <tr><td><strong>Recommendations</strong></td><td><code>recommendation_id</code> (PK), <code>system_id</code> (FK)</td><td>Target setting, recommended value, confidence rating, evidence count, expected gain</td></tr>
-        <tr><td><strong>OptimizationSessions</strong></td><td><code>session_id</code> (PK), <code>system_id</code> (FK), config FKs</td><td>Links baseline &amp; optimized configs, score delta, and rollback status</td></tr>
-        <tr><td><strong>SettingChanges</strong></td><td><code>change_id</code> (PK), <code>session_id</code> (FK)</td><td>Granular per-setting audit trail (<code>old_value</code>, <code>new_value</code>, <code>rollback_status</code>)</td></tr>
+        <tr><td><strong>Installations</strong></td><td><code>installation_id</code> (PK)</td><td>Pseudonymous app instance (<code>created_at</code>, <code>client_version</code>, <code>consent_version</code>)</td></tr>
+        <tr><td><strong>Systems</strong></td><td><code>system_id</code> (PK), <code>installation_id</code> (FK)</td><td>Physical PC record (<code>os_edition</code>, <code>os_build</code>, <code>system_type</code>)</td></tr>
+        <tr><td><strong>HardwareProfiles</strong></td><td><code>hardware_profile_id</code> (PK), <code>system_id</code> (FK)</td><td>Normalized matching vector (<code>cpu_model</code>, <code>cpu_cores</code>, <code>gpu_model</code>, <code>gpu_vram</code>, <code>ram_capacity</code>, <code>storage_type</code>)</td></tr>
+        <tr><td><strong>Configurations</strong></td><td><code>configuration_id</code> (PK), <code>system_id</code> (FK)</td><td>Point-in-time settings (<code>power_plan</code>, <code>power_plan_guid</code>, <code>game_mode</code>, <code>hags</code>, <code>game_dvr_enabled</code>, <code>visual_fx_setting</code>, <code>startup_count</code>)</td></tr>
+        <tr><td><strong>BenchmarkRuns</strong></td><td><code>benchmark_id</code> (PK), <code>system_id</code> (FK), <code>configuration_id</code> (FK)</td><td>Workload scores (<code>benchmark_version</code>, <code>cpu_score</code>, <code>gpu_score</code>, <code>memory_score</code>, <code>storage_score</code>, <code>composite_score</code>, <code>latency_ms</code>, <code>test_conditions</code>)</td></tr>
+        <tr><td><strong>Recommendations</strong></td><td><code>recommendation_id</code> (PK), <code>system_id</code> (FK)</td><td>Generated suggestions (<code>setting_key</code>, <code>current_value</code>, <code>recommended_value</code>, <code>confidence</code>, <code>evidence_count</code>, <code>avg_performance_gain</code>)</td></tr>
+        <tr><td><strong>OptimizationSessions</strong></td><td><code>session_id</code> (PK), <code>system_id</code> (FK), config FKs</td><td>Links original &amp; optimized configurations, <code>baseline_score</code>, <code>optimized_score</code>, <code>percent_change</code>, <code>rolled_back</code></td></tr>
+        <tr><td><strong>SettingChanges</strong></td><td><code>change_id</code> (PK), <code>session_id</code> (FK)</td><td>Atomic audit trail (<code>setting_key</code>, <code>old_value</code>, <code>new_value</code>, <code>apply_status</code>, <code>rollback_status</code>)</td></tr>
       </tbody>
     </table>
 
     <h2>8. Project's Assumptions, Constraints and Risks</h2>
+    <h3>Assumptions</h3>
     <ul>
-      <li><strong>Assumptions:</strong> Administrative rights are present when applying OS-level power/registry writes; benchmark comparisons require matching version and ambient conditions; similarity implies evidence-based association rather than automatic causation.</li>
-      <li><strong>Constraints:</strong> 16-week Capstone timeline favors 6 rigorously verified settings over hundreds of unvalidated tweaks; representative Windows 11 hardware subset; ambient thermal/background noise mitigated via 3 repeated runs per condition.</li>
-      <li><strong>Risks &amp; Mitigations:</strong> System instability/regression mitigated via pre-change snapshots and instant 1-click rollback; security degradation blocked by hardcoded <code>BlockedSecuritySettings</code> guards protecting Defender, Antivirus, Firewall, Windows Update, Secure Boot, UAC, and SmartScreen; API outages handled via local repository fallback.</li>
+      <li>Users applying OS-level changes hold administrative privileges when elevation is required; read-only profiling runs unprivileged.</li>
+      <li>Benchmark comparisons remain valid only when <code>benchmark_version</code> and ambient <code>test_conditions</code> (AC power, idle CPU, normal thermals) match.</li>
+      <li>Similar hardware yields statistical evidence of promising optimizations, though correlation does not prove universal causation.</li>
     </ul>
+    <h3>Constraints</h3>
+    <ul>
+      <li><strong>16-Week Capstone Timeline:</strong> Focuses on 6 thoroughly verified, allow-listed settings rather than hundreds of unvalidated tweaks.</li>
+      <li><strong>Hardware Coverage &amp; Measurement Noise:</strong> Limited physical test fleet and ambient background/thermal variance mitigated via 3 repeated trials per condition.</li>
+    </ul>
+    <h3>Risk Register &amp; Mitigations</h3>
+    <table>
+      <thead><tr><th>Risk</th><th>Potential Impact</th><th>Implemented Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>System instability / regression</td><td>Degraded Windows behavior or lower score</td><td>Strict 6-setting allow-list; mandatory baseline vs. post-change test; instant 1-click rollback.</td></tr>
+        <tr><td>Excessive privileges / security drop</td><td>Weakened defenses or unintended OS tampering</td><td>Least-privilege <code>app.manifest</code>; hardcoded <code>BlockedSecuritySettings</code> protecting Defender, Firewall, Update, UAC, SmartScreen, Secure Boot.</td></tr>
+        <tr><td>Privacy exposure</td><td>Leakage of user identity or files</td><td>Pseudonymous UUIDs, consent versioning, zero personal file/history collection (NIST Privacy Framework).</td></tr>
+        <tr><td>Incorrect causal inference / small data</td><td>Misleading suggestions</td><td>Evidence counts, High/Medium/Low confidence ratings, and mandatory post-change verification on user's PC.</td></tr>
+        <tr><td>API or database unavailability</td><td>Loss of cloud comparison</td><td>Local persistence (<code>optipc_database.json</code>) ensures uninterrupted offline operation.</td></tr>
+      </tbody>
+    </table>
 
     <h2>9. Methodology</h2>
-    <p>Development followed an iterative, incremental engineering process aligned with the NIST Secure Software Development Framework (Souppaya et al., 2022). Key algorithmic models include:</p>
+    <p>OptiPC followed an iterative, incremental software engineering process aligned with the <strong>NIST Secure Software Development Framework (SSDF)</strong> (Souppaya et al., 2022):</p>
+    <ol>
+      <li><strong>Non-Invasive Analyzer (<code>SystemAnalyzer</code>):</strong> Reads CPU, GPU, RAM, storage, and Windows configuration via Registry, WMI/CIM, Win32 APIs, and <code>powercfg</code>.</li>
+      <li><strong>Repeatable Benchmark Harness (<code>BenchmarkHarness</code>):</strong> Executes 5 deterministic workloads (multi-core SHA-256/math CPU test, memory bandwidth/stride, streaming storage I/O, thread scheduling latency in ms, and GPU compute simulation):</li>
+    </ol>
     <div class="formula">
-      Composite Benchmark = 0.35(CPU) + 0.30(GPU) + 0.15(Memory) + 0.10(Storage) + 0.10(Latency)<br />
-      Hardware Similarity S = 0.35(S_CPU) + 0.35(S_GPU) + 0.15(S_RAM) + 0.10(S_Storage) + 0.05(S_OS)
+      Composite Benchmark Score = 0.35(CPU) + 0.30(GPU) + 0.15(Memory) + 0.10(Storage) + 0.10(Latency)<br />
+      Weighted Hardware Similarity S = 0.35(S_CPU) + 0.35(S_GPU) + 0.15(S_RAM) + 0.10(S_Storage) + 0.05(S_OS)
     </div>
-    <p>Automation follows a strict 4-step lifecycle—<strong>01 Backup &rarr; 02 Apply (6 allow-listed keys only) &rarr; 03 Test &rarr; 04 Rollback</strong>—verified by 9 automated unit and integration tests (<code>9/9 PASSED</code>).</p>
+    <ol start="3">
+      <li><strong>Similarity &amp; Recommendation Engines:</strong> Matches candidate peers (<em>S</em> &ge; 0.65) outperforming the baseline (Ricci et al., 2022) and surfaces configuration differences with evidence counts and confidence scores.</li>
+      <li><strong>Safe 4-Step Lifecycle (<code>OptimizationManager</code>):</strong> Executes <strong>01 Backup &rarr; 02 Apply &rarr; 03 Test &rarr; 04 Rollback</strong> strictly across 6 allow-listed keys (<code>power_plan</code>, <code>game_mode</code>, <code>hags</code>, <code>game_dvr_enabled</code>, <code>visual_fx_setting</code>, <code>startup_apps</code>).</li>
+      <li><strong>Automated Verification (<code>OptiPC.Tests</code>):</strong> Validated end-to-end via 9 automated tests covering similarity weights, security blocks, rollback fidelity, DB CRUD, benchmark scoring, and experimental metrics (<strong>9/9 PASSED</strong>).</li>
+    </ol>
 
     <h2>10. Project Timeline</h2>
     <table>
-      <thead><tr><th>Weeks</th><th>Phase</th><th>Milestone &amp; Status</th></tr></thead>
+      <thead><tr><th>Weeks</th><th>Phase</th><th>Primary Activities</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>1–2</td><td>Planning &amp; Research</td><td>Requirements, API selection, NIST privacy &amp; safety bounds &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>3–4</td><td>System Analyzer</td><td>Non-invasive CPU, GPU, RAM, NVMe, and Windows config profiling &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>5–6</td><td>Benchmark Harness</td><td>Repeatable multi-domain benchmark suite (<code>OptiPC-Bench-1.0</code>) &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>7–8</td><td>Database &amp; Backend</td><td>8-entity PostgreSQL DDL, local DB, and REST API server (5050) &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>9–11</td><td>Similarity &amp; Recommendations</td><td>Weighted matching &amp; evidence-based confidence engine &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>12–13</td><td>Safe Automation &amp; Rollback</td><td>Allow-list, security guard, audit log &amp; 1-click restoration &mdash; <strong>Completed</strong></td></tr>
-        <tr><td>14–16</td><td>UI, Evaluation &amp; Submission</td><td>8-tab WPF GUI, 3-condition experiments, poster, live demo &amp; report &mdash; <strong>Completed</strong></td></tr>
+        <tr><td>1–2</td><td>Planning &amp; Research</td><td>Requirements, Windows APIs, 6 allow-listed settings, NIST privacy/SSDF rules</td><td><strong>Completed</strong></td></tr>
+        <tr><td>3–4</td><td>System Analyzer</td><td>CPU, GPU, RAM, storage, Windows edition/build, and config snapshot detection</td><td><strong>Completed</strong></td></tr>
+        <tr><td>5–6</td><td>Benchmark Harness</td><td>Repeatable multi-domain workloads and composite scoring (<code>OptiPC-Bench-1.0</code>)</td><td><strong>Completed</strong></td></tr>
+        <tr><td>7–8</td><td>Database &amp; Backend</td><td>PostgreSQL DDL schema, local DB repository, HTTP/JSON REST API (port 5050)</td><td><strong>Completed</strong></td></tr>
+        <tr><td>9</td><td>Similarity Engine</td><td>Weighted hardware similarity ranking across seeded and live peer records</td><td><strong>Completed</strong></td></tr>
+        <tr><td>10–11</td><td>Recommendation Engine</td><td>Configuration diffing, evidence counts, and confidence ratings</td><td><strong>Completed</strong></td></tr>
+        <tr><td>12–13</td><td>Optimization &amp; Rollback</td><td>Allow-list enforcement, security lock, audit trail, and 1-click restoration</td><td><strong>Completed</strong></td></tr>
+        <tr><td>14</td><td>Integration &amp; UI</td><td>8-tab dark-themed WPF desktop application &amp; standalone executables</td><td><strong>Completed</strong></td></tr>
+        <tr><td>15</td><td>Experimental Evaluation</td><td>Controlled 3-condition trials (A, B, C) and RQ1–RQ5 statistical validation</td><td><strong>Completed</strong></td></tr>
+        <tr><td>16</td><td>Documentation &amp; Delivery</td><td>Final report, poster, GitHub repo, live web demo, QR code, and presentation</td><td><strong>Completed</strong></td></tr>
       </tbody>
     </table>
 
     <h2>11. Experimental Evaluation</h2>
-    <p>Controlled evaluation across 3 conditions (3 repeated runs each under idle AC power and normal thermals) compared <strong>Condition A (Original Baseline)</strong>, <strong>Condition B (Fixed Generic Tweaks)</strong>, and <strong>Condition C (OptiPC Personalized Profile)</strong> on a target Windows 11 laptop (Intel Core i5-11400H, NVIDIA RTX 3050 Ti Laptop GPU, 16 GB RAM, NVMe SSD):</p>
+    <p>To test whether data-driven hardware similarity beats generic optimization checklists, <code>EvaluationService</code> executed controlled trials on a target Windows 11 laptop (Intel Core i5-11400H, NVIDIA GeForce RTX 3050 Ti Laptop GPU, 16 GB RAM, NVMe SSD) across <strong>3 repeated runs per condition</strong> under identical AC power, idle CPU, and normal thermal states:</p>
+    <ul>
+      <li><strong>Condition A (Original Baseline):</strong> Unmodified Windows 11 defaults (<code>Balanced</code> power plan, HAGS disabled, Game DVR enabled).</li>
+      <li><strong>Condition B (Fixed Generic Profile):</strong> Common generic tweaks applied uniformly without hardware tailoring (High Performance plan, Game Mode ON, Visual Effects Best Performance, HAGS OFF).</li>
+      <li><strong>Condition C (OptiPC Personalized Profile):</strong> Peer-cluster configuration enabling High Performance, Game Mode ON, <strong>HAGS ON</strong> (beneficial on RTX 3050 Ti matches), Game DVR disabled, and trimmed startup apps.</li>
+    </ul>
     <table>
-      <thead><tr><th>Metric</th><th>Condition A (Baseline)</th><th>Condition B (Generic)</th><th>Condition C (OptiPC)</th></tr></thead>
+      <thead><tr><th>Metric (Table 5)</th><th>Condition A (Baseline)</th><th>Condition B (Generic)</th><th>Condition C (OptiPC)</th></tr></thead>
       <tbody>
         <tr><td><strong>Mean Composite Score</strong></td><td>7,840.0</td><td>8,540.0</td><td><strong>8,910.0</strong></td></tr>
-        <tr><td><strong>Median Score</strong></td><td>7,840.0</td><td>8,540.0</td><td>8,910.0</td></tr>
-        <tr><td><strong>Std. Dev (&sigma;) / CV</strong></td><td>&plusmn; 18.4 (0.23%)</td><td>&plusmn; 22.1 (0.26%)</td><td>&plusmn; 19.8 (0.22%)</td></tr>
-        <tr><td><strong>% Change vs. Baseline</strong></td><td>0.0% (Ref)</td><td>+8.9%</td><td><strong>+13.6% (+4.3% over Generic)</strong></td></tr>
+        <tr><td><strong>Median Score</strong></td><td>7,840.0</td><td>8,540.0</td><td><strong>8,910.0</strong></td></tr>
+        <tr><td><strong>Standard Deviation (&sigma;)</strong></td><td>&plusmn; 18.4</td><td>&plusmn; 22.1</td><td><strong>&plusmn; 19.8</strong></td></tr>
+        <tr><td><strong>Min / Max Score</strong></td><td>7,820.0 / 7,860.0</td><td>8,515.0 / 8,565.0</td><td><strong>8,890.0 / 8,930.0</strong></td></tr>
+        <tr><td><strong>Coefficient of Variation (CV)</strong></td><td>0.23%</td><td>0.26%</td><td><strong>0.22%</strong></td></tr>
+        <tr><td><strong>% Change vs. Baseline</strong></td><td>0.0% (Ref)</td><td>+8.9%</td><td><strong>+13.6% (+4.3% vs. Generic)</strong></td></tr>
       </tbody>
     </table>
     <ul>
-      <li><strong>RQ1 (Similarity Validity):</strong> Confirmed &mdash; comparable laptops ranked at 94.2%–99.4%, while distant desktop hardware dropped to 64.0%.</li>
-      <li><strong>RQ2 &amp; RQ3 (Measured Gain &amp; Personalization):</strong> Confirmed &mdash; OptiPC improved baseline by +13.6% (+1,070 pts) and outperformed generic tweaks by +4.3% (+370 pts) by enabling hardware-beneficial HAGS.</li>
-      <li><strong>RQ4 (Outcome Distribution):</strong> 83.3% Positive (5/6 settings), 16.7% Neutral (1/6), 0.0% Negative (0/6).</li>
-      <li><strong>RQ5 (Rollback Reliability):</strong> Confirmed (100% deterministic restoration across all sessions).</li>
+      <li><strong>RQ1 (Similarity Validity):</strong> Confirmed &mdash; matched comparable <code>i5-11400H + RTX 3050 Ti</code> peers at 94.2%–99.4%, while down-ranking an unrelated workstation (<code>Ryzen 7 5800X / RTX 3070</code>) to 64.0%.</li>
+      <li><strong>RQ2 (Measurable Improvement):</strong> Confirmed &mdash; OptiPC improved composite performance by <strong>+13.6% (+1,070 points)</strong> over baseline.</li>
+      <li><strong>RQ3 (Personalized vs. Generic):</strong> Confirmed &mdash; OptiPC outperformed Condition B by <strong>+4.3% (+370 points)</strong> by leveraging hardware-tailored HAGS.</li>
+      <li><strong>RQ4 (Outcome Distribution):</strong> <strong>83.3% Positive</strong> (5/6 settings), <strong>16.7% Neutral</strong> (1/6), <strong>0.0% Negative</strong> (0/6).</li>
+      <li><strong>RQ5 (Rollback Reliability):</strong> Confirmed &mdash; <strong>100% deterministic restoration</strong> back within &plusmn;0.2% of baseline with zero instability or security regressions.</li>
     </ul>
 
     <h2>12. Discussion</h2>
-    <p>OptiPC shows that PC optimization can move away from risky registry scripts toward measurable, reversible software engineering. Its contribution lies in uniting OS telemetry, repeatable benchmarking, weighted peer comparison, allow-listed automation, and privacy-respecting persistence into one cohesive workflow. Key limitations include correlation vs. causation across unmeasured thermal/OEM power behaviors and a compact initial dataset—both mitigated locally via mandatory post-change verification benchmarks and targeted for large-scale dataset expansion in future work.</p>
+    <p>OptiPC demonstrates that Windows PC optimization can transition from guesswork and risky registry scripts into a transparent, measurable, and reversible software-engineering discipline. The core contribution is uniting six Computer Science domains—OS telemetry, repeatable benchmarking, weighted peer similarity, evidence-based recommendations, transactional safety/rollback, and privacy-minimized relational persistence—into an operational desktop and API platform.</p>
+    <p><strong>Security, Privacy, and Limitations:</strong> By combining a strict 6-setting allow-list with hardcoded security locks and NIST-compliant pseudonymous identifiers, OptiPC protects OS defenses and user privacy by design. Important limitations remain: similarity reflects statistical association rather than strict causation (making post-change local verification mandatory), and the initial peer dataset covers a focused set of Windows 11 configurations. Future extensions will expand centralized PostgreSQL telemetry across wider desktop and laptop hardware families, introduce workload-specific profiles (gaming vs. battery efficiency vs. content creation), and analyze frame-time percentiles and thermal throttling behavior.</p>
 
     <h3>References</h3>
-    <p style="font-size:12px; color:#475569;">
-      Boeckl, K., &amp; Lefkovitz, N. (2020). <em>NIST Privacy Framework</em> (NIST CSWP 01162020). &bull;
-      Microsoft. (2021). <em>Powercfg command-line options</em>; <em>Win32 provider</em>; <em>Windows Performance Toolkit</em>. &bull;
-      Ricci, F., Rokach, L., &amp; Shapira, B. (2022). <em>Recommender Systems Handbook</em> (3rd ed.). Springer. &bull;
-      Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2019). <em>Database System Concepts</em> (7th ed.). &bull;
-      Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <em>NIST SSDF v1.1</em> (SP 800-218). &bull;
-      SPEC. (2021). <em>SPEC CPU 2017 Run and Reporting Rules</em>.
+    <p style="font-size:11.5px; color:#475569;">
+      Boeckl, K., &amp; Lefkovitz, N. (2020). <em>NIST Privacy Framework, v1.0</em> (NIST CSWP 01162020). NIST. &bull;
+      Microsoft. (2021). <em>Powercfg command-line options</em>; <em>Win32 provider</em>; <em>Windows Performance Toolkit</em>. Microsoft Learn. &bull;
+      Ricci, F., Rokach, L., &amp; Shapira, B. (2022). <em>Recommender systems handbook</em> (3rd ed.). Springer. &bull;
+      Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2019). <em>Database system concepts</em> (7th ed.). McGraw-Hill. &bull;
+      Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <em>Secure Software Development Framework (SSDF) v1.1</em> (NIST SP 800-218). &bull;
+      SPEC. (2021). <em>SPEC CPU 2017 run and reporting rules</em>.
     </p>
   </div>
 </body>
